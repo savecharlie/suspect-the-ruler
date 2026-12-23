@@ -46,3 +46,4 @@ what-the-big-brain-remembered	repo-filex1 repo-dirx1
 what-the-neighbours-know	ivyx1 repo-dirx2
 where-the-averaging-happens	ivyx1 repo-dirx1
 who-paid-for-which-coin	fire-numberx1 repo-dirx1 this-firex1
+the-answer-has-corners	its coda describes a defect the author fixed in edition 1118R01; update it before publishing (Dec 23 2026)
