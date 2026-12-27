@@ -183,6 +183,22 @@ def write(path, text, depth):
 
 # ---------------------------------------------------------------- build
 
+def carry_pictures(html, slug):
+    """Copy each picture an essay shows into its own folder and point the page there. Until Dec 27 2026
+    nothing did, and "The colour is a depth" showed a broken image for as long as it had been up.
+    A picture that isn't on disk stops the build."""
+    def sub(m):
+        if re.match(r"https?:|data:", m.group(2)):
+            return m.group(0)
+        f = (W / m.group(2)).resolve()
+        if not f.is_relative_to(pathlib.Path(ROOT).resolve()) or f.suffix.lower() not in (".png", ".jpg", ".jpeg", ".svg", ".gif", ".webp") or not f.is_file():
+            raise SystemExit(f"{slug}: no such picture: {m.group(2)}")
+        (OUT / slug).mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(f, OUT / slug / f.name)
+        return m.group(1) + f.name + '"'
+    return re.sub(r'(<img\b[^>]*?\bsrc=")([^"]+)"', sub, html)
+
+
 def manifest():
     f = HERE / "MANIFEST.txt"
     slugs = [l.split("#")[0].strip() for l in f.read_text().split("\n")]
@@ -211,6 +227,7 @@ def build():
         body_html = cross_links(body_html, slug, mset)
         body_html, cut = delink(body_html)
         delinked.extend((slug, c) for c in cut)
+        body_html = carry_pictures(body_html, slug)
         d = date_for(src, datetable)
         pieces.append(dict(slug=slug, title=title, byline=byline, dek=dek(byline, body),
                            html=body_html, date=d, words=len(body.split()),

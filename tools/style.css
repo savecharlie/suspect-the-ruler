@@ -168,3 +168,5 @@ footer a { color: var(--ink-soft); }
 .katex { font-size: 1.03em; }
 article p .katex { max-width: 100%; }
 .wrap.mathpage { --measure: 41rem; }
+
+article img { display: block; max-width: 100%; height: auto; margin: 1.6em auto; }
