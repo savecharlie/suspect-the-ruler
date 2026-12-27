@@ -49,9 +49,10 @@ function text(){for(const[i,s]of[["L",-1],["R",1]]){const v=level(s);$(i).textCo
 function size(){const r=c.getBoundingClientRect(),k=devicePixelRatio||1;c.width=r.width*k;c.height=r.height*k;g.setTransform(k,0,0,k,0,0)}
 const geo=()=>{const W=c.clientWidth,H=c.clientHeight;return{W,H,px:W*.17,py:H*.48,hx:W*.66,hy:H*.48,s:Math.min(W*.31/100,H*.40/110)}};
 const stars=[...Array(150)].map((_,i)=>{const r=n=>{const x=Math.sin(i*127.1+n*311.7)*43758.5;return x-Math.floor(x)};return[r(1),r(2),r(3)]});
-async function start(){if(!ctx){ctx=new(window.AudioContext||webkitAudioContext)();for(const k in CLIPS){const b=atob(CLIPS[k].wav),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);CLIPS[k].buf=await ctx.decodeAudioData(u.buffer);
+async function start(){if(!ctx)ctx=new(window.AudioContext||webkitAudioContext)();const awake=ctx.resume();   // inside the tap, before anything is waited for
+ if(!CLIPS.stars.env){for(const k in CLIPS){const b=atob(CLIPS[k].wav),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);CLIPS[k].buf=await ctx.decodeAudioData(u.buffer);
    const y=CLIPS[k].buf.getChannelData(0),n=Math.round(ctx.sampleRate*.008),e=[];for(let i=0;i<y.length;i+=n){let m=0;for(let j=i;j<Math.min(i+n,y.length);j++)m=Math.max(m,Math.abs(y[j]));e.push(m)}CLIPS[k].env=e}}
- await ctx.resume();if(play)try{play.src.stop()}catch(e){}
+ await Promise.race([awake,new Promise(r=>setTimeout(r,400))]);if(play)try{play.src.stop()}catch(e){}
  const src=ctx.createBufferSource(),m=ctx.createChannelMerger(2),a=ctx.createGain(),b=ctx.createGain();src.buffer=CLIPS[who].buf;src.connect(a).connect(m,0,0);src.connect(b).connect(m,0,1);m.connect(ctx.destination);
  play={src,a,b,k:who,t0:ctx.currentTime+.08};gains(0);src.start(play.t0)}
 function gains(t=.012){if(!play)return;const G=Math.min(1,CLIPS[play.k].gain_1au/dist());play.a.gain.setTargetAtTime(G*ear(-1),ctx.currentTime,t||.001);play.b.gain.setTargetAtTime(G*ear(1),ctx.currentTime,t||.001)}
