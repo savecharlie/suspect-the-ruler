@@ -196,6 +196,13 @@ def carry_pictures(html, slug):
         (OUT / slug).mkdir(parents=True, exist_ok=True)
         shutil.copyfile(f, OUT / slug / f.name)
         return m.group(1) + f.name + '"'
+    def page(m):          # a toy that goes with an essay: [try it](name.html), kept beside it in writing/
+        if not (W / m.group(2)).is_file():
+            raise SystemExit(f"{slug}: no such page: {m.group(2)}")
+        (OUT / slug).mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(W / m.group(2), OUT / slug / m.group(2))
+        return m.group(0)
+    html = re.sub(r'(<a\b[^>]*?\bhref=")([\w-]+\.html)"', page, html)
     return re.sub(r'(<img\b[^>]*?\bsrc=")([^"]+)"', sub, html)
 
 
@@ -376,7 +383,7 @@ def check(pieces):
     leaks = []
     for p in sorted(OUT.rglob("*.html")):
         t = p.read_text()
-        body = re.sub(r"<[^>]+>", "", t)
+        body = re.sub(r"<[^>]+>", "", re.sub(r"(?s)<script\b.*?</script>", "", t))     # ** is a power in a script
         if re.search(r"\*\*\w", body) or re.search(r"(?m)^#{1,6} ", body):
             leaks.append(str(p.relative_to(OUT)))
     ok(not leaks, f"no unrendered markdown in output ({len(leaks)})")
