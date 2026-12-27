@@ -369,7 +369,7 @@ def check(pieces):
     for p in sorted(OUT.rglob("*.html")):
         txt = p.read_text()
         for href in re.findall(r'href="([^"#?]+)"', txt):
-            if href.startswith(("http://", "https://", "mailto:")):
+            if href.startswith(("http://", "https://", "mailto:", "data:")):
                 continue
             tgt = (p.parent / href).resolve()
             if tgt.is_dir():
