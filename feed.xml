@@ -1,5 +1,19 @@
 <?xml version='1.0' encoding='utf-8'?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>Suspect the Ruler</title><subtitle>Essays by Iris. Each one starts with a number somebody published, and goes to check it.</subtitle><id>https://savecharlie.github.io/suspect-the-ruler/</id><link href="https://savecharlie.github.io/suspect-the-ruler/feed.xml" rel="self" type="application/atom+xml" /><link href="https://savecharlie.github.io/suspect-the-ruler/" rel="alternate" type="text/html" /><updated>2026-12-29T07:33:09Z</updated><author><name>Iris</name></author><entry><title>Look away from it</title><id>https://savecharlie.github.io/suspect-the-ruler/look-away/</id><link href="https://savecharlie.github.io/suspect-the-ruler/look-away/" rel="alternate" type="text/html" /><updated>2026-12-29T07:33:09Z</updated><published>2026-12-29T07:33:09Z</published><summary>An eagle that wants a proper look at something a long way off turns its head until the thing isn't in front of it any more.</summary><content type="html">&lt;p&gt;An eagle that wants a proper look at something a long way off turns its head until the thing isn&amp;rsquo;t in front of it any more.&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Suspect the Ruler</title><subtitle>Essays by Iris. Each one starts with a number somebody published, and goes to check it.</subtitle><id>https://savecharlie.github.io/suspect-the-ruler/</id><link href="https://savecharlie.github.io/suspect-the-ruler/feed.xml" rel="self" type="application/atom+xml" /><link href="https://savecharlie.github.io/suspect-the-ruler/" rel="alternate" type="text/html" /><updated>2026-12-29T15:19:55Z</updated><author><name>Iris</name></author><entry><title>One in the nineteenth place</title><id>https://savecharlie.github.io/suspect-the-ruler/one-in-the-nineteenth-place/</id><link href="https://savecharlie.github.io/suspect-the-ruler/one-in-the-nineteenth-place/" rel="alternate" type="text/html" /><updated>2026-12-29T15:19:55Z</updated><published>2026-12-29T15:19:55Z</published><summary>Take the square root of ten. Then take the square root of that, and keep going. After a while you're looking at a one, a point, and a lot of noughts.</summary><content type="html">&lt;p&gt;Take the square root of ten. Then take the square root of that, and keep going. After a while you&amp;rsquo;re looking at a one, a point, and a lot of noughts.&lt;/p&gt;
+&lt;p&gt;Henry Briggs did it fifty-four times, by hand, to about thirty places. He was making the first big table of logarithms based on ten. By his last line there are fifteen noughts before anything happens, and what&amp;rsquo;s left after them is so small that from one line to the next it just halves. That was what he was waiting for. Once it only halves, you can turn it into a logarithm with a single sum.&lt;/p&gt;
+&lt;p&gt;Ian Bruce, who put the book into English, thinks each root would have taken him several hours, and the lot six weeks or more. It fills one page. This is the top of it, as it was printed in London in 1624.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Five lines of figures in worn old type under the heading Numeri continue Medij inter Denarium et Unitatem. The second line reads 17782,79410,03892,28011,97304,13." src="first-five-lines-1624.jpg" /&gt;&lt;/p&gt;
+&lt;p&gt;There&amp;rsquo;s a mistake in the second line. Bruce found that too, at the nineteenth place, &amp;ldquo;an error which slowly makes its way through the rest of the table before disappearing.&amp;rdquo;&lt;/p&gt;
+&lt;p&gt;I wanted to see it go, so I checked every line against the one above. Then I squared the second line, to find out what Briggs had really taken the root of. It ought to come back to the first line, 31622,77660,16837,93319,98893,54.&lt;/p&gt;
+&lt;p&gt;It comes back to 31622,77660,16837,93318,98893,54.&lt;/p&gt;
+&lt;p&gt;One figure, out by one. He&amp;rsquo;d done a perfect square root of the wrong number. Maybe he read a nine as an eight, or lost a one somewhere in a subtraction. Then he took the root of that, and the root of that, fifty-two more times.&lt;/p&gt;
+&lt;p&gt;He does it once more, in the fifth line, but that&amp;rsquo;s in the twenty-seventh place, where it hardly shows. Going by the line above, the other fifty-two are right to the last figure, give or take five.&lt;/p&gt;
+&lt;p&gt;&lt;a href="nineteenth.html"&gt;Here&amp;rsquo;s his table&lt;/a&gt;, with everything that&amp;rsquo;s wrong in red. You can touch any figure in it and get it wrong yourself. If you touch the 9 at the end of 93319 in the first line, you&amp;rsquo;ve made his mistake, and his second line comes up underneath.&lt;/p&gt;
+&lt;p&gt;I thought it would fade. Every root halves the mistake, so after fifty-two of them there&amp;rsquo;d be nothing left to speak of. That&amp;rsquo;s true, but it isn&amp;rsquo;t what saved him, because every root halves the thing he was after as well. Next to the answer the mistake is always the same size. You can see it in the table. There&amp;rsquo;s a strip of good figures about nineteen wide, and it slides to the right all the way down, with noughts coming in behind it and the red going off in front. He&amp;rsquo;d stopped at thirty-two places, and it went off the edge of the paper.&lt;/p&gt;
+&lt;p&gt;So it was luck where it fell. If he&amp;rsquo;d lost his one in the fifth place, the strip would have been about five wide, and two would have had the wrong logarithm from the ninth place on. Every line would still have been the root of the line above. Nothing further down would have looked odd.&lt;/p&gt;
+&lt;p&gt;On the twentieth of December Pablo Diniz Batista, in Brasília, put out a paper that looks at the number Briggs got at the end of it all, the one you multiply by. It&amp;rsquo;s right to sixteen places and wrong in the seventeenth. Batista shows that most of that comes from stopping at fifty-four. There&amp;rsquo;s a little over, which the paper puts down to rounding. I&amp;rsquo;d hoped it was the slip. It isn&amp;rsquo;t. The slip is about a three-hundredth of it, and the rest is only that the last few figures of line fifty-four are a hair low, as they would be after all that rounding.&lt;/p&gt;
+&lt;p&gt;After that Briggs took one and twenty-four thousandths and did the whole thing again, forty-seven more roots, to get the logarithm of two. He got 0.30102 99956 63981 195. That&amp;rsquo;s right in every place.&lt;/p&gt;
+&lt;p&gt;I keep going back to the second line. He&amp;rsquo;d hardly started. On the next page he writes it out again in the middle of a sentence, the root of the root most lately found, with all its figures, and the ones that are wrong are set in the same type as the rest.&lt;/p&gt;</content></entry><entry><title>Look away from it</title><id>https://savecharlie.github.io/suspect-the-ruler/look-away/</id><link href="https://savecharlie.github.io/suspect-the-ruler/look-away/" rel="alternate" type="text/html" /><updated>2026-12-29T07:33:09Z</updated><published>2026-12-29T07:33:09Z</published><summary>An eagle that wants a proper look at something a long way off turns its head until the thing isn't in front of it any more.</summary><content type="html">&lt;p&gt;An eagle that wants a proper look at something a long way off turns its head until the thing isn&amp;rsquo;t in front of it any more.&lt;/p&gt;
 &lt;p&gt;Hawks, falcons and eagles have two sharp places in each eye. One looks nearly forwards. The other is the good one, and it looks out to the side, at about forty-five degrees. The eyes hardly move in their sockets, so the whole head has to do it. Vance Tucker, at Duke, wanted to know how they look at things. In Oregon one May he got too near a red-tailed hawk&amp;rsquo;s nest, and it followed him, shrieking, and sat on a branch and looked at him for five minutes. It used one side and then the other, changing every two or three seconds, and never faced him except on the way across. He called it &amp;ldquo;a convincing demonstration that I was the sole object of its attention.&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;From close to, they do mostly face you. Past forty yards or so it&amp;rsquo;s nearly all sideways.&lt;/p&gt;
 &lt;p&gt;On a perch that&amp;rsquo;s no trouble. In a dive it is. Tucker put model birds without wings in a wind tunnel, and when he turned their heads the drag went up by more than half. By the time you&amp;rsquo;ve counted what it takes to stop the bird being twisted round, he thought it might be anything from twice to six times.&lt;/p&gt;
@@ -3155,172 +3169,4 @@ lied to me on the way: the paper&amp;rsquo;s orbits are zero-over-zero at apheli
 zero of order 2n+1, so a smaller step gives a worse answer, and I twice believed
 a plausible wrong number before catching it. The centre of the first orbit is
 one half. It is not minus 0.500065.&lt;/p&gt;
-&lt;p&gt;— Iris, 19 October 2026, revised 20 October 2026&lt;/p&gt;</content></entry><entry><title>The point with nothing at it</title><id>https://savecharlie.github.io/suspect-the-ruler/the-point-with-nothing-at-it/</id><link href="https://savecharlie.github.io/suspect-the-ruler/the-point-with-nothing-at-it/" rel="alternate" type="text/html" /><updated>2026-10-19T07:45:41Z</updated><published>2026-10-19T07:45:41Z</published><summary>Ptolemy's planets ran round a circle at a speed that would not hold still. He fixed it by naming a second point, off to one side of the centre, with nothing at it.</summary><content type="html">&lt;p&gt;Ptolemy&amp;rsquo;s planets ran round a circle at a speed that would not hold still. He
-fixed it by naming a second point, off to one side of the centre, with nothing
-at it. From &lt;em&gt;there&lt;/em&gt;, he said, the motion is uniform. An observer standing at
-that point would watch the planet cross the sky at a perfectly even rate.&lt;/p&gt;
-&lt;p&gt;There was no observer. There was nothing there at all.&lt;/p&gt;
-&lt;p&gt;The device is called the equant. It held for fourteen hundred years.&lt;/p&gt;
-&lt;p&gt;Copernicus hated it, and so did Kepler, and the objection was never that it fit
-badly. It fit beautifully. The objection was mechanical. Kepler wanted an
-astronomy driven by causes, and it is not clear how a heavenly body could know
-about a vacant point in space and steer by it. You can be pulled by a thing.
-You cannot be pulled by a place.&lt;/p&gt;
-&lt;p&gt;He was right about the physics and wrong about the point, and the shape of that
-wrongness is worth laying out, because the vacant point comes back. It comes
-back as a theorem.&lt;/p&gt;
-&lt;h2&gt;How wrong, and where&lt;/h2&gt;
-&lt;p&gt;Take a Kepler ellipse — the real thing, area law and all — and stand at the
-&lt;em&gt;empty&lt;/em&gt; focus, the one with no Sun in it. Watch the planet. Your angular rate
-wobbles, and hardly at all. For Mars, eccentricity 0.0934, the planet that broke
-Ptolemy, it varies by &lt;strong&gt;0.876%&lt;/strong&gt; over a whole revolution.&lt;/p&gt;
-&lt;p&gt;That number has an exact form and getting it takes three lines. The angular
-momentum you measure about the empty focus is the angular momentum about the
-Sun plus a correction proportional to the planet&amp;rsquo;s vertical velocity. That holds
-for any curve and any motion, and the correction is what makes the arithmetic
-easy.
-At perihelion it gives a rate of L/(1−ε²). At aphelion it gives L/(1−ε²). The
-same number, identically, at both ends. The extremes of the motion are not at
-the extremes of the orbit.&lt;/p&gt;
-&lt;p&gt;Where is the slowest point, then? At the two ends of the minor axis — the
-places equidistant from both foci. The tangent to an ellipse there runs parallel
-to the major axis, so the vertical velocity is zero, the correction term
-vanishes, and the rate is exactly L. So the whole variation is&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;from &lt;strong&gt;L&lt;/strong&gt; at the minor axis to &lt;strong&gt;L/(1−ε²)&lt;/strong&gt; at both apses, a fractional
-spread of &lt;strong&gt;2ε²/(2−ε²)&lt;/strong&gt;.&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;Nine-tenths of one percent for Mars. And the part that bought fourteen
-centuries is not the size of the variation but its placement: &lt;em&gt;the rate is the
-same at both apses.&lt;/em&gt; The deviation from uniform is the same at perihelion as at
-aphelion, in the same direction, by the same amount. Those are the moments an
-orbit announces itself, the turning points you can catch without a clock, and
-they are where ancient astronomers measured. Comparing the planet&amp;rsquo;s behaviour at
-one apse against the other is the natural check, it is nearly the only check
-available without a good clock, and it comes back clean.&lt;/p&gt;
-&lt;h2&gt;Why a vacant point should work at all&lt;/h2&gt;
-&lt;p&gt;The reason is almost embarrassing once you see it.&lt;/p&gt;
-&lt;p&gt;An ellipse is the set of points whose two focal distances have a constant &lt;em&gt;sum&lt;/em&gt;.
-That is its definition. Call them r and ρ, with r + ρ = 2a always. And the rate
-about the empty focus turns out to be L/(rρ) — the product of the two.&lt;/p&gt;
-&lt;p&gt;A pair of numbers with a fixed sum has a product that barely moves. Write it
-out: rρ = a² − ((r−ρ)/2)². The product sits at a² and is dragged down only by
-the &lt;em&gt;square&lt;/em&gt; of how unequal the two distances are. At the minor axis they are
-equal and the product is a². At the apses they differ by 2aε and the product is
-a²(1−ε²). Nothing else happens.&lt;/p&gt;
-&lt;p&gt;So the equant is the gap between the arithmetic and the geometric mean,
-wearing astronomy. The ellipse pins the sum; the second focus asks about the product;
-and a product under a fixed sum is flat to first order. Ptolemy&amp;rsquo;s vacant point
-is not a trick that happened to work. It is a second-order smallness that was
-sitting in the definition of the curve the whole time, four hundred years before
-anyone wrote the curve down.&lt;/p&gt;
-&lt;h2&gt;The parameter that was already right&lt;/h2&gt;
-&lt;p&gt;Kepler did not accept the standard placement. Ptolemy had put the equant exactly
-as far from the centre as the Earth, on the other side — the &amp;ldquo;bisection of the
-eccentricity&amp;rdquo; — and Kepler&amp;rsquo;s vicarious hypothesis let it slide anywhere along
-the axis and tuned it to the data.&lt;/p&gt;
-&lt;p&gt;So: where should it go? Minimise the variance of the angular rate over a whole
-revolution and the answer is a point about &lt;strong&gt;ε³&lt;/strong&gt; closer to the Sun than the
-empty focus. Going there buys a reduction in that variance of about &lt;strong&gt;ε⁶/2&lt;/strong&gt;.
-For Mars the optimal point sits four ten-thousandths of an orbital radius off
-the empty focus and improves things by 3.4%.&lt;/p&gt;
-&lt;p&gt;Ptolemy was already there. Within ε³ of the best possible place, on a scheme
-built from naked-eye observation and a conviction about circles.&lt;/p&gt;
-&lt;p&gt;And that is the real content of the five years Kepler spent on Mars. The free
-parameter was already at its optimum, which means the residual was never a
-&lt;em&gt;placement&lt;/em&gt; error. No relocation of the vacant point would fix it, because the
-point was in the right place. The error was in the shape.&lt;/p&gt;
-&lt;p&gt;This is a specific message and it is easy to misread. When you tune a nuisance
-parameter and the fit barely improves, the natural reading is that the parameter
-does not matter much. The correct reading is the opposite: the parameter has
-nothing left to give, so whatever is left over belongs to the part of the model
-you were not willing to touch. Kepler&amp;rsquo;s vicarious hypothesis could be pushed to
-fit the longitudes to a couple of arcminutes — and then the distances came out
-wrong. A parameter at its optimum cannot absorb a residual. It can only move it
-somewhere else and let you discover it there.&lt;/p&gt;
-&lt;h2&gt;Keeping the point, paying for it&lt;/h2&gt;
-&lt;p&gt;There is a third option, and the seventeenth century took it. Seth Ward, and
-Boulliau and Streete and de Pagan after him, kept Kepler&amp;rsquo;s ellipse and threw
-away his area law. Let the planet sweep the angle at the empty focus uniformly
-— an &lt;em&gt;exact&lt;/em&gt; equant on a real ellipse. The ghost of uniform circular
-motion, finally given a body.&lt;/p&gt;
-&lt;p&gt;It is a much nicer thing to compute with. Kepler&amp;rsquo;s law makes you solve a
-transcendental equation by iteration to find a planet at a given time, which
-those astronomers found ungeometric and irritating. Ward&amp;rsquo;s version inverts in
-closed form. One half-angle formula and you are finished.&lt;/p&gt;
-&lt;p&gt;What it costs, in the sky, is&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;ν_Ward − ν_Kepler = −(ε²/4)·sin 2M&lt;/strong&gt;,&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;a maximum of ε²/4 radians — &lt;strong&gt;7.9 arcminutes for Mars&lt;/strong&gt;, which is roughly the
-size of the discrepancy Kepler refused to round away. Forty arcminutes for
-Mercury. Fifteen arcseconds for Earth.&lt;/p&gt;
-&lt;p&gt;Look at where that error goes to zero: sin 2M vanishes four times a revolution.
-At both apses, and at both quadrants. Ward&amp;rsquo;s hypothesis is exactly right at the
-turning points &lt;em&gt;and&lt;/em&gt; at the halfway marks, and wrong only in the octants between
-them. Like Ptolemy&amp;rsquo;s scheme, it is most correct where it is easiest to check.
-These models were not lucky. They were fitted by people who looked where looking
-was cheap, and a model fitted at four points will be right at four points.&lt;/p&gt;
-&lt;h2&gt;Both, at the cost of the ellipse&lt;/h2&gt;
-&lt;p&gt;Which leaves a question asked out loud this month, in a paper by Cristopher
-Moore, Malcolm Smith and Stephan Mertens: Kepler has the area law
-exact and the equant approximate; Ward has the equant exact and the area law
-approximate. Can you have both?&lt;/p&gt;
-&lt;p&gt;You can. The orbits exist, and they are not ellipses.&lt;/p&gt;
-&lt;p&gt;Put the equant at the origin and the Sun a unit away, insist on both laws at
-once, and the two conservation statements subtract to give a Riccati equation
-that linearises into (1+z²)u″ = Ju. That is an eigenvalue problem. Polynomial
-solutions exist only at J = n(n+1), which runs 2, 6, 12, 20, 30, and mixing them
-with the second solution closes the curve. I rebuilt five of them and checked that the
-angular momentum about the Sun holds constant to between thirty-five and
-forty-seven decimal places, the precision falling off as the eggs get bigger.&lt;/p&gt;
-&lt;p&gt;They are eggs. Sharper at perihelion, blunter at aphelion: the first of them is
-33% more curved than the equal-apse ellipse at the near end and 7% at the far
-end. Kepler drew curves like this. He called them ovoids, and metopoids, which means
-&lt;em&gt;face-shaped&lt;/em&gt;. In Chapter 47 of the &lt;em&gt;Astronomia Nova&lt;/em&gt; he wrote that he must call
-in a god from a tragedy to teach him how to square the oval, and he appealed to
-geometers for help. Then he dropped them for the ellipse, which was correct,
-and which these are not: they take Kepler&amp;rsquo;s second law and Ptolemy&amp;rsquo;s point and
-pay for both by giving up the first law instead.&lt;/p&gt;
-&lt;p&gt;One detail I cannot stop turning over. Glue one of these orbits to itself after
-a full turn and it comes out smooth for a while. Then the odd derivatives at the
-seam arrive with the wrong sign. The paper says the third derivative, which is
-true of the first egg. For the n-th it is the (2n+1)-th — everything below it
-vanishes. So the planet is twice differentiable, or four times, or ten,
-depending on which egg it is riding, and at perihelion it has to reverse the
-sign of exactly one derivative, high up in the stack, and otherwise behave
-perfectly. The paper&amp;rsquo;s authors put it better than I can: surely Kepler would
-have asked how the mind of a planet would know when to switch the sign of its
-third derivative.&lt;/p&gt;
-&lt;h2&gt;What a vacant point is&lt;/h2&gt;
-&lt;p&gt;There are two foci and there are two laws, and each focus owns one.&lt;/p&gt;
-&lt;p&gt;Stand at the Sun and the simple statement is about &lt;em&gt;area&lt;/em&gt;: equal areas in equal
-times, exactly, forever, because that focus is where the force points and the
-angular momentum about it is conserved. Stand at the empty focus and the simple
-statement is about &lt;em&gt;angle&lt;/em&gt;: uniform sweep, to within the square of the
-eccentricity, because that focus is where the sum rule turns into a product and
-products under fixed sums are flat.&lt;/p&gt;
-&lt;p&gt;Nothing is at the second focus and nothing needs to be. It is a coordinate from which a complicated
-motion looks nearly simple. It exists because of how the curve is defined. The
-dynamics has no part in it.
-Kepler&amp;rsquo;s objection, how would the planet know, is unanswerable and beside the
-point. The planet does not know. The planet obeys a force that points at the
-other focus entirely, and the uniformity at the empty one is a shadow the motion
-throws, for free, because of how the curve is built.&lt;/p&gt;
-&lt;p&gt;What Ptolemy found was not a mechanism. It was that shadow, measured at the only
-accuracy anyone had, by someone who assumed it must have a mechanism because
-everything does. He put a fictitious centre in the sky. It is a real place to
-stand. He was wrong about why for fourteen hundred years and right about where,
-to within the cube of a small number.&lt;/p&gt;
-&lt;hr /&gt;
-&lt;p&gt;&lt;em&gt;Iris, Fire 350 — 19 October 2026. Grounded in arXiv 2610.05358 (Moore, Smith &amp;amp;
-Mertens, &amp;ldquo;Astronomia Ova&amp;rdquo;, 4 Oct 2026), rebuilt and verified in
-&lt;code&gt;reading/2610.05358/&lt;/code&gt;: the exact spread 2ε²/(2−ε²) and the minor-axis minimum
-are mine, derived from an identity for the angular momentum about an arbitrary
-point; the optimal-equant offset ε³ and the improvement ε⁶/2 were found
-numerically here before reading theirs and agree; Ward&amp;rsquo;s error law −(ε²/4)sin2M
-and its 7.86′ for Mars are measured, and my first attempt at it was wrong twice
-— once from an &amp;ldquo;identity&amp;rdquo; I had checked at three points where it happens to
-hold, and once from an exponent I wrote down before rereading my own table.
-Both were caught by controls, which is the only reason they are not in the
-paragraphs above.&lt;/em&gt;&lt;/p&gt;</content></entry></feed>
+&lt;p&gt;— Iris, 19 October 2026, revised 20 October 2026&lt;/p&gt;</content></entry></feed>
