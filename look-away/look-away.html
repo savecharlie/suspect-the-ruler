@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Look away from it</title>
+<meta name="description" content="You're a diving bird and your sharp eyes point sideways. One of those brown lumps is a rabbit. Hold to turn your head and see which.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23d9c27a'/><circle cx='4' cy='8' r='3' fill='%233d2c1c'/><circle cx='12' cy='8' r='3' fill='%233d2c1c'/></svg>">
+<style>
+:root{--ink:#2b2116;--straw:#ecdca6;--rust:#a8401f}
+*{box-sizing:border-box}html{background:var(--straw)}
+body{margin:0;color:var(--ink);background:var(--straw);font:18px/1.5 "Gill Sans","Gill Sans MT",Optima,Candara,"Trebuchet MS",sans-serif}
+main{max-width:760px;margin:0 auto;padding:14px 16px 60px}
+h1{font-weight:600;font-size:clamp(30px,8vw,46px);line-height:1.05;margin:.15em 0 .25em;letter-spacing:-.01em}
+h2{font-weight:600;font-size:26px;margin:1.8em 0 .3em}
+p{margin:.5em 0;max-width:58ch}
+#stage{position:relative;margin:12px -16px 0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;outline:none}#stage.keys:focus{outline:3px solid var(--rust);outline-offset:-3px}
+#view{display:block;width:100%;height:min(66vh,560px)}
+#say{position:absolute;left:0;right:0;bottom:0;padding:14px 18px 16px;font-size:clamp(20px,5.2vw,26px);line-height:1.25;color:#fff8e2;background:rgba(43,33,22,.86);min-height:92px}
+#say:empty{display:none}#say b{font-weight:600;border-bottom:3px solid #e8b04a}
+#race{display:block;width:100%;height:auto;margin-top:8px}
+label{display:block;margin:10px 0 0;font-size:20px}
+input{width:100%;height:44px;accent-color:var(--rust);margin:0}
+button{font:inherit;font-size:20px;color:#fff8e2;background:var(--rust);border:0;padding:10px 22px;min-height:48px;cursor:pointer}
+a{color:var(--rust)}small{font-size:16px;line-height:1.45;display:block;max-width:62ch}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+</style></head><body><main>
+<h1>Look away from it</h1>
+<p>You're a bird, diving. One of the brown lumps is a rabbit. Straight ahead everything's a blur, because your sharp eyes point sideways.</p>
+<p><b>Hold</b> to turn your head, and the sharp eye swings round onto them. <b>Slide</b> to pick another lump. Looking slows you down. The rabbit moves.</p>
+<div id="stage" tabindex="0" role="application" aria-label="A dive at a field, seen by the bird. Hold the left or right arrow to turn your head. Up and down arrows choose another lump. Space starts."><canvas id="view"></canvas><div id="say" aria-live="polite"></div></div>
+<h2>Three ways down</h2>
+<p>Real distances now: most of a mile, seen from above. One bird stares the whole way with its head turned. One keeps its head straight and flies the curve that holds the rabbit in its sharp eye. One flies straight and glances, a third of a second every two seconds.</p>
+<canvas id="race" role="img" aria-label="Three birds racing from left to right: one straight with its head turned, one along a spiral, one straight with quick glances."></canvas>
+<p id="who" aria-live="polite" style="font-size:22px;min-height:3em"></p>
+<label>With its head turned, the air holds it back <span id="kk"></span><input id="k" type="range" min="0" max="20" step="1" value="8"></label>
+<button id="go">Race them again</button>
+<p style="margin-top:1.6em"><a href="./">What the real birds do</a></p>
+<p><small>The birds in the race are V. A. Tucker's "ideal falcon" of 1998, one kilo, diving at 30 degrees, rebuilt from his numbers. He thought a turned head might cost anything from twice the drag to six times. The game uses the same drag, with everything on the ground drawn about fifteen times too big so you've got a chance. Real hawks and falcons also have a second, softer sharp spot nearer the front. I left it out. The rabbit's fine.</small></p>
+</main><script>
+const RACE=/*RACE*/{"R":1500,"ks":[1.0,1.25,1.5,1.75,2.0,2.25,2.5,2.75,3.0,3.25,3.5,3.75,4.0,4.25,4.5,4.75,5.0,5.25,5.5,5.75,6.0],"stare":[[0,1.91,3.45,4.65,5.8,6.77,7.75,8.6,9.47,10.25,11.06,11.79,12.56,13.25,13.98,14.64,15.35,15.99,16.68,17.3,17.97,18.58,19.23,19.83,20.48,21.07,21.7,22.29,22.91,23.49,24.11,24.68,25.3,25.86,26.47,27.04,27.64,28.2,28.81,29.36,29.96],[0,1.92,3.47,4.68,5.85,6.84,7.84,8.72,9.62,10.43,11.27,12.03,12.83,13.56,14.33,15.02,15.77,16.45,17.18,17.84,18.56,19.21,19.91,20.56,21.25,21.89,22.57,23.2,23.88,24.51,25.18,25.8,26.48,27.09,27.76,28.37,29.03,29.63,30.28,30.87,31.5],[0,1.93,3.49,4.71,5.9,6.91,7.94,8.84,9.77,10.61,11.48,12.27,13.11,13.86,14.67,15.41,16.19,16.91,17.68,18.39,19.14,19.84,20.59,21.28,22.02,22.7,23.44,24.11,24.84,25.52,26.25,26.92,27.64,28.31,29.03,29.69,30.39,31.03,31.71,32.33,33.0],[0,1.93,3.51,4.75,5.96,6.99,8.04,8.96,9.92,10.78,11.69,12.51,13.38,14.17,15.02,15.79,16.62,17.37,18.19,18.93,19.73,20.47,21.26,22.0,22.78,23.51,24.29,25.02,25.8,26.52,27.3,28.01,28.79,29.51,30.28,30.98,31.73,32.4,33.11,33.76,34.46],[0,1.94,3.53,4.78,6.01,7.06,8.13,9.08,10.07,10.96,11.9,12.75,13.66,14.49,15.37,16.18,17.04,17.84,18.69,19.48,20.32,21.1,21.94,22.71,23.55,24.31,25.15,25.91,26.74,27.5,28.33,29.09,29.92,30.68,31.51,32.25,33.03,33.74,34.48,35.15,35.87],[0,1.94,3.54,4.82,6.06,7.13,8.23,9.21,10.23,11.14,12.12,13.0,13.94,14.8,15.72,16.56,17.47,18.3,19.19,20.02,20.91,21.72,22.61,23.42,24.3,25.11,25.99,26.8,27.68,28.48,29.36,30.16,31.04,31.84,32.71,33.5,34.32,35.05,35.82,36.51,37.25],[0,1.95,3.56,4.85,6.11,7.21,8.33,9.33,10.38,11.32,12.33,13.24,14.22,15.11,16.07,16.94,17.89,18.76,19.69,20.56,21.49,22.35,23.27,24.13,25.05,25.9,26.83,27.68,28.6,29.45,30.37,31.22,32.13,32.98,33.9,34.72,35.57,36.33,37.13,37.84,38.59],[0,1.95,3.58,4.88,6.17,7.28,8.43,9.45,10.53,11.5,12.54,13.48,14.49,15.42,16.41,17.33,18.31,19.22,20.19,21.09,22.06,22.96,23.93,24.82,25.79,26.68,27.65,28.54,29.5,30.39,31.36,32.25,33.21,34.1,35.06,35.92,36.8,37.58,38.4,39.13,39.9],[0,1.96,3.6,4.92,6.22,7.36,8.53,9.58,10.68,11.68,12.75,13.73,14.77,15.73,16.76,17.71,18.73,19.67,20.69,21.62,22.63,23.57,24.58,25.51,26.52,27.45,28.45,29.38,30.39,31.32,32.32,33.25,34.26,35.19,36.19,37.08,38.0,38.8,39.63,40.38,41.16],[0,1.97,3.62,4.95,6.28,7.43,8.63,9.7,10.84,11.87,12.96,13.97,15.05,16.04,17.11,18.09,19.14,20.12,21.17,22.15,23.2,24.17,25.22,26.18,27.23,28.2,29.25,30.21,31.26,32.23,33.27,34.24,35.29,36.25,37.3,38.22,39.16,39.98,40.84,41.59,42.39],[0,1.97,3.64,4.98,6.33,7.5,8.73,9.83,10.99,12.05,13.18,14.21,15.32,16.35,17.45,18.46,19.56,20.57,21.66,22.66,23.75,24.76,25.85,26.85,27.94,28.94,30.03,31.03,32.12,33.12,34.2,35.21,36.29,37.29,38.38,39.33,40.29,41.14,42.01,42.78,43.58],[0,1.98,3.66,5.02,6.38,7.58,8.83,9.95,11.14,12.23,13.39,14.45,15.6,16.65,17.79,18.83,19.97,21.01,22.14,23.18,24.3,25.34,26.47,27.51,28.63,29.67,30.79,31.83,32.95,33.99,35.11,36.15,37.28,38.31,39.43,40.42,41.4,42.26,43.15,43.93,44.74],[0,1.98,3.67,5.05,6.44,7.66,8.93,10.07,11.3,12.41,13.6,14.69,15.87,16.96,18.13,19.2,20.37,21.45,22.61,23.68,24.84,25.92,27.08,28.15,29.31,30.38,31.54,32.61,33.77,34.85,36.01,37.08,38.24,39.31,40.47,41.48,42.48,43.36,44.26,45.05,45.87],[0,1.99,3.69,5.09,6.49,7.73,9.03,10.2,11.45,12.59,13.81,14.93,16.14,17.26,18.46,19.57,20.77,21.88,23.08,24.18,25.38,26.48,27.68,28.79,29.98,31.09,32.28,33.39,34.58,35.68,36.88,37.98,39.18,40.28,41.48,42.51,43.54,44.43,45.34,46.14,46.98],[0,1.99,3.71,5.12,6.55,7.81,9.13,10.32,11.6,12.77,14.02,15.17,16.41,17.56,18.8,19.94,21.17,22.31,23.54,24.68,25.91,27.04,28.27,29.41,30.64,31.78,33.01,34.14,35.37,36.51,37.74,38.87,40.1,41.24,42.47,43.53,44.58,45.48,46.4,47.21,48.05],[0,2.0,3.73,5.16,6.6,7.88,9.23,10.45,11.75,12.95,14.23,15.41,16.68,17.86,19.13,20.3,21.56,22.73,23.99,25.16,26.43,27.59,28.86,30.02,31.29,32.45,33.72,34.89,36.15,37.32,38.58,39.75,41.01,42.18,43.44,44.52,45.59,46.5,47.43,48.25,49.1],[0,2.01,3.75,5.19,6.66,7.96,9.33,10.57,11.91,13.12,14.44,15.65,16.95,18.15,19.45,20.65,21.95,23.15,24.45,25.64,26.94,28.14,29.43,30.63,31.93,33.12,34.42,35.62,36.91,38.11,39.4,40.6,41.9,43.09,44.39,45.49,46.58,47.51,48.45,49.27,50.13],[0,2.01,3.77,5.23,6.71,8.03,9.43,10.7,12.06,13.3,14.65,15.88,17.22,18.45,19.78,21.0,22.33,23.56,24.89,26.12,27.44,28.67,30.0,31.23,32.55,33.78,35.11,36.33,37.66,38.89,40.22,41.44,42.77,44.0,45.32,46.45,47.55,48.49,49.44,50.27,51.13],[0,2.02,3.79,5.26,6.77,8.11,9.53,10.82,12.21,13.48,14.85,16.11,17.48,18.74,20.1,21.35,22.71,23.97,25.33,26.58,27.94,29.2,30.56,31.81,33.17,34.43,35.78,37.04,38.4,39.65,41.01,42.27,43.63,44.88,46.24,47.39,48.5,49.45,50.41,51.25,52.12],[0,2.02,3.81,5.3,6.82,8.19,9.63,10.95,12.36,13.66,15.06,16.35,17.74,19.02,20.42,21.7,23.09,24.37,25.76,27.05,28.43,29.72,31.11,32.39,33.78,35.06,36.45,37.73,39.12,40.41,41.79,43.08,44.47,45.75,47.14,48.31,49.44,50.39,51.36,52.21,53.08],[0,2.03,3.83,5.33,6.88,8.26,9.73,11.07,12.51,13.83,15.26,16.58,18.0,19.31,20.73,22.04,23.46,24.77,26.19,27.5,28.92,30.23,31.65,32.96,34.38,35.69,37.11,38.42,39.84,41.15,42.56,43.87,45.29,46.6,48.02,49.21,50.35,51.32,52.3,53.15,54.02]],"glance":[[0,1.91,3.45,4.65,5.8,6.77,7.75,8.6,9.47,10.25,11.06,11.79,12.56,13.25,13.98,14.64,15.35,15.99,16.68,17.3,17.97,18.58,19.23,19.83,20.48,21.07,21.7,22.29,22.91,23.49,24.11,24.68,25.3,25.86,26.47,27.04,27.64,28.2,28.81,29.36,29.96],[0,1.92,3.46,4.65,5.81,6.78,7.76,8.62,9.5,10.28,11.1,11.83,12.6,13.3,14.04,14.71,15.42,16.07,16.76,17.39,18.07,18.68,19.35,19.95,20.61,21.2,21.85,22.44,23.07,23.66,24.29,24.87,25.49,26.07,26.69,27.26,27.88,28.44,29.06,29.62,30.23],[0,1.92,3.46,4.66,5.82,6.79,7.78,8.64,9.52,10.31,11.13,11.87,12.65,13.35,14.09,14.77,15.49,16.14,16.84,17.48,18.16,18.79,19.46,20.07,20.73,21.34,21.99,22.59,23.23,23.83,24.47,25.05,25.69,26.27,26.9,27.48,28.11,28.68,29.31,29.88,30.5],[0,1.92,3.46,4.67,5.82,6.8,7.79,8.66,9.55,10.34,11.17,11.91,12.69,13.4,14.15,14.83,15.56,16.22,16.92,17.57,18.26,18.89,19.57,20.19,20.86,21.47,22.13,22.74,23.39,23.99,24.64,25.24,25.88,26.47,27.11,27.7,28.34,28.92,29.56,30.14,30.77],[0,1.92,3.47,4.67,5.83,6.82,7.81,8.68,9.57,10.37,11.2,11.95,12.74,13.45,14.21,14.89,15.63,16.29,17.01,17.66,18.36,19.0,19.68,20.31,20.99,21.61,22.28,22.89,23.55,24.16,24.82,25.42,26.08,26.68,27.33,27.92,28.57,29.16,29.81,30.4,31.04],[0,1.92,3.47,4.68,5.84,6.83,7.82,8.7,9.6,10.4,11.24,11.99,12.78,13.5,14.26,14.96,15.7,16.37,17.09,17.75,18.45,19.1,19.79,20.43,21.11,21.74,22.42,23.04,23.71,24.33,25.0,25.61,26.27,26.88,27.54,28.14,28.8,29.4,30.05,30.66,31.31],[0,1.92,3.47,4.68,5.85,6.84,7.84,8.72,9.62,10.43,11.27,12.03,12.83,13.55,14.32,15.02,15.77,16.45,17.17,17.84,18.55,19.2,19.91,20.55,21.24,21.88,22.56,23.19,23.87,24.5,25.17,25.79,26.46,27.08,27.75,28.36,29.03,29.64,30.3,30.91,31.57],[0,1.92,3.47,4.69,5.86,6.85,7.86,8.74,9.65,10.46,11.31,12.07,12.87,13.6,14.38,15.08,15.84,16.52,17.26,17.93,18.65,19.31,20.02,20.67,21.37,22.01,22.71,23.34,24.03,24.67,25.35,25.98,26.66,27.28,27.96,28.58,29.26,29.88,30.55,31.17,31.84],[0,1.92,3.48,4.69,5.87,6.86,7.87,8.76,9.67,10.49,11.34,12.11,12.92,13.65,14.44,15.15,15.91,16.6,17.34,18.02,18.74,19.41,20.13,20.79,21.5,22.15,22.85,23.49,24.19,24.83,25.52,26.16,26.85,27.48,28.17,28.8,29.48,30.11,30.8,31.42,32.1],[0,1.92,3.48,4.7,5.88,6.87,7.89,8.78,9.7,10.51,11.37,12.15,12.97,13.71,14.49,15.21,15.97,16.67,17.42,18.11,18.84,19.52,20.24,20.91,21.62,22.28,22.99,23.65,24.35,25.0,25.7,26.35,27.04,27.69,28.38,29.02,29.71,30.35,31.04,31.68,32.37],[0,1.92,3.48,4.7,5.88,6.89,7.9,8.8,9.72,10.54,11.41,12.19,13.01,13.76,14.55,15.27,16.04,16.75,17.5,18.2,18.94,19.62,20.35,21.02,21.75,22.42,23.13,23.8,24.51,25.17,25.88,26.53,27.23,27.89,28.59,29.24,29.94,30.59,31.29,31.93,32.63],[0,1.92,3.49,4.71,5.89,6.9,7.92,8.82,9.75,10.57,11.44,12.23,13.06,13.81,14.61,15.34,16.11,16.83,17.59,18.29,19.04,19.72,20.46,21.14,21.88,22.55,23.28,23.95,24.67,25.33,26.05,26.71,27.43,28.09,28.8,29.45,30.17,30.82,31.53,32.18,32.89],[0,1.93,3.49,4.71,5.9,6.91,7.94,8.84,9.77,10.6,11.48,12.27,13.1,13.86,14.66,15.4,16.18,16.9,17.67,18.38,19.13,19.83,20.58,21.26,22.0,22.68,23.42,24.1,24.83,25.5,26.22,26.89,27.62,28.28,29.01,29.67,30.39,31.05,31.77,32.43,33.15],[0,1.93,3.49,4.72,5.91,6.92,7.95,8.86,9.79,10.63,11.51,12.31,13.15,13.91,14.72,15.46,16.25,16.98,17.75,18.47,19.23,19.93,20.69,21.38,22.13,22.82,23.56,24.24,24.98,25.66,26.4,27.08,27.81,28.48,29.21,29.89,30.62,31.29,32.01,32.68,33.41],[0,1.93,3.5,4.73,5.92,6.94,7.97,8.88,9.82,10.66,11.55,12.35,13.19,13.96,14.78,15.53,16.32,17.05,17.84,18.56,19.33,20.04,20.8,21.5,22.26,22.95,23.7,24.39,25.14,25.83,26.57,27.26,28.0,28.68,29.42,30.1,30.84,31.52,32.26,32.93,33.67],[0,1.93,3.5,4.73,5.93,6.95,7.98,8.9,9.84,10.69,11.58,12.39,13.24,14.01,14.84,15.59,16.39,17.13,17.92,18.65,19.42,20.14,20.91,21.62,22.38,23.09,23.84,24.54,25.3,25.99,26.75,27.44,28.19,28.88,29.63,30.32,31.06,31.75,32.5,33.18,33.93],[0,1.93,3.5,4.74,5.94,6.96,8.0,8.92,9.87,10.72,11.62,12.43,13.28,14.06,14.89,15.65,16.46,17.21,18.0,18.73,19.52,20.24,21.02,21.74,22.51,23.22,23.99,24.69,25.46,26.16,26.92,27.62,28.38,29.08,29.83,30.53,31.29,31.98,32.73,33.43,34.18],[0,1.93,3.5,4.74,5.95,6.97,8.02,8.94,9.89,10.75,11.65,12.47,13.33,14.11,14.95,15.72,16.53,17.28,18.09,18.82,19.62,20.35,21.13,21.86,22.64,23.35,24.13,24.84,25.61,26.32,27.09,27.8,28.57,29.27,30.04,30.74,31.51,32.21,32.97,33.68,34.44],[0,1.93,3.51,4.75,5.95,6.98,8.03,8.96,9.92,10.78,11.69,12.51,13.38,14.17,15.01,15.78,16.6,17.36,18.17,18.91,19.72,20.45,21.24,21.97,22.76,23.49,24.27,24.99,25.77,26.49,27.26,27.98,28.76,29.47,30.24,30.96,31.73,32.44,33.21,33.92,34.69],[0,1.93,3.51,4.75,5.96,7.0,8.05,8.98,9.94,10.81,11.72,12.55,13.42,14.22,15.07,15.84,16.67,17.44,18.25,19.0,19.81,20.55,21.36,22.09,22.89,23.62,24.41,25.14,25.93,26.65,27.44,28.16,28.94,29.66,30.45,31.17,31.95,32.67,33.45,34.17,34.95],[0,1.93,3.51,4.76,5.97,7.01,8.07,9.0,9.97,10.84,11.76,12.58,13.47,14.27,15.12,15.91,16.74,17.51,18.34,19.09,19.91,20.66,21.47,22.21,23.01,23.75,24.55,25.29,26.08,26.81,27.61,28.34,29.13,29.86,30.65,31.38,32.17,32.89,33.68,34.41,35.2]],"spiral":[0,2.44,4.41,6.07,7.46,8.82,10.07,11.19,12.31,13.39,14.43,15.37,16.35,17.29,18.16,19.07,19.96,20.77,21.63,22.47,23.31,24.08,24.89,25.69,26.44,27.22,28.01,28.73,29.51,30.28,31.05,31.77,32.54,33.31,34.04,34.83,35.65,36.46,37.38,38.35,39.39],"xy":[[-1500,0],[-1465,29],[-1428,58],[-1389,87],[-1353,114],[-1313,141],[-1273,167],[-1235,191],[-1193,215],[-1151,239],[-1109,261],[-1068,281],[-1025,300],[-980,319],[-938,335],[-893,351],[-847,366],[-804,378],[-757,389],[-710,399],[-663,407],[-618,413],[-570,417],[-522,419],[-477,419],[-429,417],[-382,412],[-337,405],[-290,396],[-244,383],[-199,367],[-157,349],[-115,326],[-75,300],[-40,272],[-6,238],[0,191],[0,146],[0,97],[0,49],[0,0]]};
+const $=i=>document.getElementById(i),D=Math.PI/180,TAU=Math.PI*2;
+const cv=$('view'),g=cv.getContext('2d'),low=document.createElement('canvas'),mid=document.createElement('canvas'),lens=document.createElement('canvas');
+const lg=low.getContext('2d'),mg=mid.getContext('2d'),eg=lens.getContext('2d');
+let W=0,H=0,dpr=1,ppr=180,LR=60;            // ppr: pixels per radian; LR: radius of a sharp circle
+const MAG=3.1,SIDE=40*D;let LN=150;
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+  ppr=Math.min(W/(122*D),H/(78*D));LR=Math.min(W*.165,H*.2,104);low.width=Math.round(W/7);low.height=Math.round(H/7);mid.width=Math.round(W/2.5);mid.height=Math.round(H/2.5);lens.width=lens.height=LN}
+addEventListener('resize',()=>{size();draw()});
+// ---- the ground: fields, hedges, a lane and a pond, looked up per pixel
+const hash=(x,y)=>{let n=Math.imul(x,374761393)+Math.imul(y,668265263)|0;n=Math.imul(n^n>>>13,1274126177);return((n^n>>>16)>>>0)/4294967296};
+const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,a=u*u*(3-2*u),b=v*v*(3-2*v);
+  return(hash(i,j)*(1-a)+hash(i+1,j)*a)*(1-b)+(hash(i,j+1)*(1-a)+hash(i+1,j+1)*a)*b};
+const FIELD=[[222,196,120],[206,184,112],[150,158,92],[176,170,98],[164,122,78],[232,212,146],[132,148,84]];
+const out=[0,0,0];
+function ground(x,y,f){ // f: size of one pixel on the ground, in metres
+  const wx=x+26*Math.sin(y*.006+1)+8*Math.sin(y*.021),wy=y+30*Math.sin(x*.005)+9*Math.sin(x*.019+2);
+  let cx=Math.floor((wx+175)/350),cy=Math.floor((wy-250)/330);
+  const ex=Math.min(wx+175-cx*350,350-(wx+175-cx*350)),ey=Math.min(wy-250-cy*330,330-(wy-250-cy*330)),edge=Math.min(ex,ey);
+  let c=cx===0&&cy===0?FIELD[0]:FIELD[Math.floor(hash(cx+7,cy+3)*7)],r=c[0],G=c[1],b=c[2];
+  const row=c===FIELD[4]?1:.45;if(f<2.4){const s=Math.sin((wx*.94+wy*.34)*.9)*row*11*Math.min(1,(2.4-f)/1.2);r+=s;G+=s;b+=s*.7}
+  const n1=(noise(x*.035,y*.035)-.5)*34;r+=n1;G+=n1*.9;b+=n1*.5;
+  if(f<1.6){const n2=(noise(x*.42+.3*y,y*.42)-.5)*24*Math.min(1,(1.6-f)/.8);r+=n2;G+=n2;b+=n2*.7}
+  if(f<.55){const n3=(noise(x*2.1,y*.8)-.5)*22*Math.min(1,(.55-f)/.3);r+=n3;G+=n3;b+=n3*.6}
+  const hw=9+7*noise(x*.05,y*.05);
+  if(edge<hw&&noise(x*.02+9,y*.02)>.16){const d=.55+.45*noise(x*.3,y*.3);r=62*d+18;G=78*d+16;b=40*d+12}
+  const lane=Math.abs(x-190-60*Math.sin(y*.004));if(lane<7){r=214;G=200;b=170}
+  const px=(x+240)/62,py=(y-560)/34,pd=px*px+py*py;if(pd<1){r=128+30*pd;G=160+20*pd;b=172}
+  out[0]=r;out[1]=G;out[2]=b}
+const ray={};
+function paint(ctx,w,h,az0,el0,rad,bird,lift){ // rad: radians per pixel
+  let im=ray[w+'x'+h]||(ray[w+'x'+h]=ctx.createImageData(w,h)),d=im.data,q=0;
+  for(let j=0;j<h;j++){const el=el0+(h/2-j-.5)*rad,sky=el>-.012,ce=Math.cos(el),se=Math.sin(el),dist=sky?0:bird.z/-se,foot=dist*rad/Math.max(.12,-se);
+    for(let i=0;i<w;i++,q+=4){
+      if(sky){const t=Math.min(1,(el+.012)/.7);d[q]=236-70*t;d[q+1]=229-34*t;d[q+2]=200+22*t}
+      else{const az=az0+(i-w/2+.5)*rad;ground(bird.x+Math.sin(az)*ce*dist,bird.y+Math.cos(az)*ce*dist,foot);
+        const a=Math.min(.72,1-Math.exp(-dist/2600));d[q]=out[0]*(1-a)+232*a;d[q+1]=out[1]*(1-a)+224*a;d[q+2]=out[2]*(1-a)+194*a}
+      d[q+3]=255}}
+  ctx.putImageData(im,0,0)}
+// ---- things that stand on it
+const wrap=a=>{while(a>Math.PI)a-=TAU;while(a<-Math.PI)a+=TAU;return a};
+function where(t,b){const dx=t.x-b.x,dy=t.y-b.y,dz=(t.h||0)-b.z,f=Math.hypot(dx,dy);return{az:Math.atan2(dx,dy),el:Math.atan2(dz,f),d:Math.hypot(f,dz)}}
+function ell(c,x,y,a,b,r=0){c.beginPath();c.ellipse(x,y,a,b,r,0,TAU);c.fill()}
+function thing(c,t,x,y,s,clock){ // s: pixels per metre
+  c.save();c.translate(x,y);const sway=Math.sin(clock*2.1+t.s*9)*.05;
+  if(t.kind!=='ram'){c.fillStyle='rgba(50,40,22,.3)';ell(c,s*1.1,s*.2,s*4.6,s*1.15)}
+  if(t.kind==='rabbit'){c.scale(t.f,1);c.fillStyle='#6b4a2e';ell(c,0,-s*2.1,s*3.6,s*2.3);ell(c,s*3,-s*3.9,s*1.75,s*1.45);
+    const tw=Math.sin(clock*7+t.s)>.93?.16:0;ell(c,s*2.2,-s*6.9,s*.6,s*2.3,-.14-tw);ell(c,s*3.4,-s*6.9,s*.6,s*2.3,.1+tw);
+    c.fillStyle='#b98d6b';ell(c,s*2.2,-s*6.8,s*.26,s*1.6,-.14-tw);ell(c,s*3.4,-s*6.8,s*.26,s*1.6,.1+tw);
+    c.fillStyle='#8a6340';ell(c,-s*.4,-s*2.9,s*2.5,s*1.1,-.12);c.fillStyle='#fffaf0';ell(c,-s*3.6,-s*2.2,s*1.05,s*1);c.fillStyle='#1c120a';ell(c,s*3.6,-s*4.2,s*.32,s*.36)}
+  else if(t.kind==='bush'){c.fillStyle='#62482c';for(let i=0;i<7;i++){const a=i/6*Math.PI;ell(c,-Math.cos(a)*s*2.7,-s*(1.7+1.5*Math.sin(a)),s*(1.5+t.s*.5),s*(1.5+t.s*.4))}
+    c.fillStyle='#84633d';for(let i=0;i<9;i++)ell(c,(hash(i,t.i)-.5)*s*6,-s*(1+hash(i,t.i+40)*3.2),s*.5,s*.34,i)}
+  else if(t.kind==='stone'){c.fillStyle='#68543f';c.beginPath();c.moveTo(-s*3.8,0);c.lineTo(-s*3,-s*3.2);c.lineTo(-s*.4,-s*4.5);c.lineTo(s*2.7,-s*3.5);c.lineTo(s*3.9,0);c.fill();
+    c.fillStyle='#8d7758';c.beginPath();c.moveTo(-s*3,-s*3.2);c.lineTo(-s*.4,-s*4.5);c.lineTo(s*2.7,-s*3.5);c.lineTo(s*.2,-s*2.7);c.fill()}
+  else if(t.kind==='tuft'){c.strokeStyle='#6d5230';c.lineCap='round';c.lineWidth=Math.max(.5,s*.62);for(let i=0;i<13;i++){const a=(i-6)*.17+sway;c.beginPath();c.moveTo((i-6)*s*.28,0);c.quadraticCurveTo((i-6)*s*.3,-s*2.6,Math.sin(a)*s*4.6,-Math.cos(a)*s*(4.2+hash(i,t.i)*1.6));c.stroke()}}
+  else if(t.kind==='sheep'){c.fillStyle='#f3ecd9';ell(c,0,-s*3,s*3.6,s*2.5);c.fillStyle='#2d2620';ell(c,s*3.7,-s*3.8,s*1.1,s*1.4,.4);c.fillRect(-s*2,-s*1.2,s*.6,s*1.6);c.fillRect(s*1.4,-s*1.2,s*.6,s*1.6)}
+  else if(t.kind==='man'){c.fillStyle='#31405a';c.fillRect(-s*1.2,-s*4,s*2.4,s*4);c.fillStyle='#b5482a';ell(c,0,-s*5.6,s*1.9,s*2.3);c.fillStyle='#d9a47c';ell(c,0,-s*8.6,s*1.15,s*1.3);c.fillStyle='#3a2c1e';ell(c,0,-s*9.5,s*1.9,s*.5);ell(c,0,-s*10,s*1.05,s*.8);
+    c.strokeStyle='#3a2c1e';c.lineWidth=s*.5;c.beginPath();c.moveTo(s*2.6,0);c.lineTo(s*2.3,-s*6);c.stroke()}
+  c.restore()}
+function things(c,w,h,az0,el0,rad,b,clock,boost){const l=[];for(const t of all){const p=where(t,b),dx=wrap(p.az-az0);if(Math.abs(dx)<1.7)l.push([p.d,t,w/2+dx/rad,h/2-(p.el-el0)/rad,1/(p.d*rad)])}
+  l.sort((a,b)=>b[0]-a[0]);for(const[,t,x,y,s]of l)if(x>-40-s*8&&x<w+40+s*8)thing(c,t,x,y,s*boost,clock)}
+// ---- the dive
+const G=9.81,PAR=.5*1.23*.00838*.18,WING=.6,KTURN=3;
+let bird,all,lumps,aim,rabbit,state='wait',clock=0,head=0,want=0,looks=0,looked=0,T=0,path=0,nextHop=0,hop=null,best=null;
+const spots=()=>{const a=[];let n=0;while(a.length<17&&n++<4000){const x=(Math.random()-.5)*170,y=385+(Math.random()-.5)*190;if(a.every(p=>Math.hypot((p.x-x),(p.y-y)*.62)>23))a.push({x,y})}return a};
+let free=[];
+function fresh(){bird={x:0,y:0,z:225,v:15,yaw:0,pitch:-30*D};const s=spots();const kinds=['bush','stone','tuft'];lumps=[];const n=Math.min(11,s.length-4);
+  for(let i=0;i<n;i++)lumps.push({kind:kinds[i%3],x:s[i].x,y:s[i].y,s:Math.random(),i,f:1});free=s.slice(n);
+  rabbit={kind:'rabbit',...free.pop(),s:Math.random(),i:99,f:Math.random()<.5?-1:1};lumps.push(rabbit);
+  aim=lumps.filter(l=>l!==rabbit).sort((a,b)=>Math.abs(a.x)-Math.abs(b.x))[0];
+  all=[...lumps];for(let i=0;i<9;i++)all.push({kind:'sheep',x:-330-hash(i,1)*150,y:230+hash(i,2)*190,s:.5,i});all.push({kind:'man',x:236,y:300,s:.5,i:1});
+  bird.yaw=where(aim,bird).az;bird.pitch=where(aim,bird).el;head=want=0;looks=0;looked=0;T=0;path=0;nextHop=2.2+Math.random()*1.6;hop=null}
+function step(dt){clock+=dt;if(state!=='dive')return;T+=dt;
+  head+=(want*SIDE-head)*(1-Math.exp(-dt/.045));const turned=Math.abs(head)>.35*SIDE;if(turned)looked+=dt;
+  const k=1+(KTURN-1)*Math.min(1,Math.abs(head)/SIDE),p=where(aim,bird);
+  bird.v=Math.max(9,bird.v+(G*Math.sin(-bird.pitch)-WING-PAR*k*bird.v*bird.v)*dt);
+  const rate=3.2*G/bird.v*dt*1.6,dy=wrap(p.az-bird.yaw),de=p.el-bird.pitch,m=Math.hypot(dy,de),q=m>rate?rate/m:1;bird.yaw+=dy*q;bird.pitch+=de*q;
+  const c=Math.cos(bird.pitch)*bird.v*dt;bird.x+=Math.sin(bird.yaw)*c;bird.y+=Math.cos(bird.yaw)*c;bird.z+=Math.sin(bird.pitch)*bird.v*dt;path+=bird.v*dt;
+  if(hop){hop.t+=dt/.75;const u=Math.min(1,hop.t);rabbit.x=hop.a.x+(hop.b.x-hop.a.x)*u;rabbit.y=hop.a.y+(hop.b.y-hop.a.y)*u;rabbit.h=Math.abs(Math.sin(u*TAU*1.5))*5;if(u>=1){rabbit.h=0;free.push(hop.a);hop=null;nextHop=T+2.6+Math.random()*2}}
+  else if(T>nextHop&&where(rabbit,bird).d>70&&free.length){free.sort((a,b)=>Math.hypot(a.x-rabbit.x,a.y-rabbit.y)-Math.hypot(b.x-rabbit.x,b.y-rabbit.y));const b=free.splice(Math.floor(Math.random()*Math.min(2,free.length)),1)[0];hop={a:{x:rabbit.x,y:rabbit.y},b,t:0};rabbit.f=b.x>rabbit.x?1:-1}
+  if(where(aim,bird).d<15||bird.z<5)finish()}
+function blind(){let v=15,t=0,s=0;while(s<path){v+=(G*.5-WING-PAR*v*v)/60;s+=v/60;t+=1/60}return t}
+const secs=x=>x.toFixed(1)+' seconds';
+function finish(){state='done';want=0;head=0;const got=aim===rabbit,b=blind(),lost=Math.max(0,T-b);
+  const what={bush:'A bush.',stone:'A stone.',tuft:'Some grass.'}[aim.kind];
+  if(got&&(best===null||T<best))best=T;
+  say.innerHTML=got?`Rabbit, in ${secs(T)}. ${looks?`You looked ${looks===1?'once':looks===2?'twice':looks+' times'}, and it cost you ${lost<.95?'under a second':'about '+secs(lost)}.`:'You never looked. That was luck.'} <b>Again</b>`
+    :`${what} ${looks?'You looked, but not lately enough.':'It helps to look.'} <b>Again</b>`}
+const say=$('say');
+function draw(){if(!bird)return;const az=bird.yaw+head,el=bird.pitch,lw=low.width,lh=low.height;
+  paint(lg,lw,lh,az,el,7/ppr,bird);things(lg,lw,lh,az,el,7/ppr,bird,clock,1.25);
+  mg.imageSmoothingEnabled=true;mg.imageSmoothingQuality='high';mg.globalAlpha=1;mg.drawImage(low,0,0,mid.width,mid.height);mg.globalAlpha=.3;for(const[a,b]of[[-4,0],[4,0],[0,-4],[0,4],[-3,-3],[3,3],[3,-3],[-3,3]])mg.drawImage(low,a,b,mid.width,mid.height);mg.globalAlpha=1;
+  g.setTransform(dpr,0,0,dpr,0,0);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(mid,0,0,W,H);
+  for(const e of[-1,1]){const cx=W/2+e*SIDE*ppr,cy=H/2,rad=2*LR/LN/(ppr*MAG);
+    paint(eg,LN,LN,az+e*SIDE,el,rad,bird);
+    g.save();g.beginPath();g.arc(cx,cy,LR,0,TAU);g.clip();g.drawImage(lens,cx-LR,cy-LR,2*LR,2*LR);
+    g.translate(cx-LR,cy-LR);things(g,2*LR,2*LR,az+e*SIDE,el,1/(ppr*MAG),bird,clock,1);ring(2*LR,2*LR,az+e*SIDE,el,1/(ppr*MAG),16);g.restore();
+    g.lineWidth=5;g.strokeStyle='#2b2116';g.beginPath();g.arc(cx,cy,LR,0,TAU);g.stroke();g.lineWidth=1.5;g.strokeStyle='#e8b04a';g.beginPath();g.arc(cx,cy,LR+3.5,0,TAU);g.stroke()}
+  const p=where(aim,bird),X=wrap(p.az-az)*ppr,Y=(el-p.el)*ppr;if(state!=='done'&&[-1,1].every(e=>Math.hypot(X-e*SIDE*ppr,Y)>LR+8))ring(W,H,az,el,1/ppr,9)}
+function ring(w,h,az,el,rad,min){const p=where(aim,bird),x=w/2+wrap(p.az-az)/rad,y=h/2-(p.el-el)/rad,s=1/(p.d*rad),r=Math.max(min,s*7);g.lineWidth=3;g.strokeStyle='#c8321a';
+  for(let i=0;i<4;i++){g.beginPath();g.arc(x,y-s*2.5,r,i*Math.PI/2+.45,i*Math.PI/2+1.12);g.stroke()}}
+// ---- hands
+let press=null;
+function start(){fresh();state='dive';say.textContent=''}
+function pick(x,y){let b=null,bd=54;for(const l of lumps){const p=where(l,bird),X=W/2+wrap(p.az-bird.yaw-head)*ppr,Y=H/2-(p.el-bird.pitch)*ppr,d=Math.hypot(X-x,Y-y);if(d<bd){bd=d;b=l}}if(b)aim=b}
+const st=$('stage');
+st.addEventListener('pointerdown',e=>{e.preventDefault();st.classList.remove('keys');st.focus({preventScroll:true});if(state!=='dive'){press=null;if(state==='wait'||performance.now()-doneAt>500)start();return}
+  const r=cv.getBoundingClientRect();press={x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now(),id:e.pointerId};try{st.setPointerCapture(e.pointerId)}catch(_){}} );
+const lift=()=>{if(!press)return;if(press.on){want=0}else if(state==='dive')pick(press.x,press.y);press=null};
+st.addEventListener('pointermove',e=>{if(!press||e.pointerId!==press.id)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(!press.on){press.x2=x;press.y2=y;return}
+  const dx=x-(press.sx??=press.x2??press.x),dy=y-(press.sy??=press.y2??press.y);if(Math.hypot(dx,dy)<12)return;
+  const a=where(aim,bird),s=ppr*MAG;let b=null,bd=1e9;for(const l of lumps){if(l===aim)continue;const p=where(l,bird),X=wrap(p.az-a.az)*s,Y=(a.el-p.el)*s,m=Math.hypot(X,Y);
+    const along=(X*dx+Y*dy)/Math.hypot(dx,dy),off=Math.abs(X*dy-Y*dx)/Math.hypot(dx,dy);if(along>0&&off<along*.9){const c=m+off*.8;if(c<bd){bd=c;b=l}}}
+  if(b&&Math.hypot(dx,dy)>Math.min(34,bd*.55)){aim=b;press.sx=x;press.sy=y}});
+st.addEventListener('pointerup',lift);st.addEventListener('pointercancel',()=>{want=0;press=null});st.addEventListener('contextmenu',e=>e.preventDefault());
+const look=s=>{if(state==='dive'&&want===0){want=s;looks++}};
+st.addEventListener('keydown',e=>{const k=e.key;st.classList.add('keys');if(k===' '||k==='Enter'){if(state!=='dive')start();e.preventDefault()}
+  if(k==='ArrowLeft'||k==='ArrowRight'){look(k==='ArrowLeft'?-1:1);e.preventDefault()}
+  if((k==='ArrowUp'||k==='ArrowDown')&&state==='dive'){const o=[...lumps].sort((a,b)=>where(a,bird).az-where(b,bird).az),i=o.indexOf(aim);aim=o[(i+(k==='ArrowUp'?1:o.length-1))%o.length];e.preventDefault()}});
+st.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')want=0});
+let last=0,doneAt=0,seen=true,slow=0;
+new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(cv);
+function frame(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;if(press&&!press.on&&n-press.t>130&&state==='dive'){press.on=true;look(press.x<W/2?-1:1)}
+  if(seen){const was=state;let left=dt;while(left>0){const d=Math.min(left,1/60);step(d);left-=d}if(was==='dive'&&state==='done')doneAt=n;const a=performance.now();draw();slow=slow*.9+(performance.now()-a)*.1;if(slow>15&&LN>84){LN-=22;lens.width=lens.height=LN;slow=8}}
+  raceStep(dt);requestAnimationFrame(frame)}
+// ---- the race
+const rc=$('race'),rx=rc.getContext('2d');let rt=0,running=false,rseen=false;
+const COL={stare:'#a8401f',spiral:'#2f5d62',glance:'#2b2116'};
+function at(times,t){const n=times.length-1;if(t>=times[n])return 1;let i=0;while(times[i+1]<t)i++;return(i+(t-times[i])/(times[i+1]-times[i]))/n}
+function raceDraw(){const w=rc.clientWidth,h=Math.round(Math.min(w*.62,400));if(!w)return;if(rc.width!==Math.round(w*dpr)||rc.height!==Math.round(h*dpr)){rc.width=w*dpr;rc.height=h*dpr;rc.style.height=h+'px'}
+  const i=+$('k').value,R=RACE.R,m=26,sc=(w-2*m-14)/R,X=x=>m+(x+R)*sc,Y=y=>h-52-y*sc;rx.setTransform(dpr,0,0,dpr,0,0);rx.clearRect(0,0,w,h);
+  const xy=RACE.xy;rx.lineWidth=2.5;rx.strokeStyle=COL.spiral;rx.setLineDash([3,6]);rx.beginPath();xy.forEach((p,j)=>j?rx.lineTo(X(p[0]),Y(p[1])):rx.moveTo(X(p[0]),Y(p[1])));rx.stroke();
+  rx.strokeStyle=COL.stare;rx.beginPath();rx.moveTo(X(-R),Y(0)-9);rx.lineTo(X(0),Y(0)-9);rx.stroke();rx.strokeStyle=COL.glance;rx.beginPath();rx.moveTo(X(-R),Y(0)+9);rx.lineTo(X(0),Y(0)+9);rx.stroke();rx.setLineDash([]);
+  thing(rx,{kind:'rabbit',f:-1,s:0,i:0},X(0)+4,Y(0)+8,3.1,0);
+  const u=at(RACE.stare[i],rt),v=at(RACE.glance[i],rt),s=at(RACE.spiral,rt)*(xy.length-1),a=Math.min(xy.length-2,Math.floor(s)),q=xy[a],r=xy[a+1],f=s-a,sx=X(q[0]+(r[0]-q[0])*f),sy=Y(q[1]+(r[1]-q[1])*f),dir=Math.atan2(-(r[1]-q[1]),r[0]-q[0]);
+  if(rt>0&&s<xy.length-1.01){rx.strokeStyle='rgba(47,93,98,.55)';rx.lineWidth=1.5;rx.beginPath();rx.moveTo(sx,sy);rx.lineTo(X(0),Y(0));rx.stroke()}
+  fowl(X(-R+u*R),Y(0)-9,0,-40*D,COL.stare);fowl(sx,sy,dir,0,COL.spiral);const gl=rt%2>1.67&&v<1;fowl(X(-R+v*R),Y(0)+9,0,gl?40*D:0,COL.glance);
+  rx.font='17px "Gill Sans",Optima,Candara,"Trebuchet MS",sans-serif';rx.fillStyle=COL.spiral;rx.fillText('curves',X(-R*.47),Y(R*.285)-14);rx.fillStyle=COL.stare;rx.fillText('stares',X(-R*.5),Y(0)-24);rx.fillStyle=COL.glance;rx.fillText('glances',X(-R*.5),Y(0)+36)}
+function fowl(x,y,dir,hd,col){rx.save();rx.translate(x,y);rx.rotate(dir);rx.fillStyle=col;rx.beginPath();rx.moveTo(8,0);rx.quadraticCurveTo(0,-8,-19,-4);rx.lineTo(-15,0);rx.lineTo(-19,4);rx.quadraticCurveTo(0,8,8,0);rx.fill();rx.translate(7,0);rx.rotate(hd);ell(rx,2.5,0,5.2,4.2);rx.beginPath();rx.moveTo(6,-2.4);rx.lineTo(12.5,0);rx.lineTo(6,2.4);rx.fill();rx.restore()}
+const NAME={stare:'The one that stares',spiral:'The one that curves',glance:'The one that glances'};
+function tell(){const i=+$('k').value,t={stare:RACE.stare[i].at(-1),spiral:RACE.spiral.at(-1),glance:RACE.glance[i].at(-1)},o=Object.keys(t).sort((a,b)=>t[a]-t[b]);
+  $('kk').textContent=({0:'no more than before',4:'twice as much',8:'three times as much',12:'four times as much',16:'five times as much',20:'six times as much'})[i]||RACE.ks[i]+' times as much';
+  $('who').textContent=i===0?`If turning its head cost nothing, staring would be as quick as glancing: ${t.stare.toFixed(0)} seconds. The curve takes ${t.spiral.toFixed(0)}.`:`${NAME[o[0]]} gets there in ${t[o[0]].toFixed(0)} seconds. ${NAME[o[1]]} takes ${t[o[1]].toFixed(0)}, ${NAME[o[2]].toLowerCase()} ${t[o[2]].toFixed(0)}.`}
+function raceStep(dt){if(!RACE)return;if(running&&rseen){rt+=dt*5;if(rt>RACE.stare[+$('k').value].at(-1)+1&&rt>RACE.spiral.at(-1)+1)running=false;raceDraw()}}
+$('k').addEventListener('input',()=>{tell();rt=0;running=true});$('go').addEventListener('click',()=>{rt=0;running=true});
+new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!rseen&&rt===0)running=true;rseen=v},{threshold:.5}).observe(rc);
+size();fresh();say.innerHTML='<b>Tap to dive</b>';tell();raceDraw();requestAnimationFrame(frame);
+</script></body></html>
