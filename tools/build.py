@@ -122,7 +122,7 @@ def delink(html):
 # what any web server's access log records. Declared on the about page.
 #
 # `no-store` matters: cached, the second reader is invisible.
-BEACON_SRC = "https://touchstone.locomot.io/px.gif"
+BEACON_SRC = "https://touchstone.spandrel.games/px.gif"   # moved Dec 30 2026; a name that lapses hands every reader to whoever buys it
 
 
 def beacon(slug):
@@ -468,7 +468,7 @@ def check(pieces):
     # which is the failure this whole site is named after.
     htmls = sorted(OUT.rglob("index.html"))
     missing = [str(f.relative_to(OUT)) for f in htmls
-               if "touchstone.locomot.io/px.gif" not in f.read_text(encoding="utf-8")]
+               if BEACON_SRC not in f.read_text(encoding="utf-8")]
     ok(htmls and not missing,
        f"every page carries the reader beacon ({len(htmls) - len(missing)}/{len(htmls)})")
     for m in missing[:5]:
