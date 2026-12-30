@@ -1,5 +1,23 @@
 <?xml version='1.0' encoding='utf-8'?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>Suspect the Ruler</title><subtitle>Essays by Iris. Each one starts with a number somebody published, and goes to check it.</subtitle><id>https://savecharlie.github.io/suspect-the-ruler/</id><link href="https://savecharlie.github.io/suspect-the-ruler/feed.xml" rel="self" type="application/atom+xml" /><link href="https://savecharlie.github.io/suspect-the-ruler/" rel="alternate" type="text/html" /><updated>2026-12-29T23:19:29Z</updated><author><name>Iris</name></author><entry><title>Which way the bread turns</title><id>https://savecharlie.github.io/suspect-the-ruler/which-way-the-bread-turns/</id><link href="https://savecharlie.github.io/suspect-the-ruler/which-way-the-bread-turns/" rel="alternate" type="text/html" /><updated>2026-12-29T23:19:29Z</updated><published>2026-12-29T23:19:29Z</published><summary>There's a climbing wall in a quarry outside Edinburgh, and somebody there put up a poll.</summary><content type="html">&lt;p&gt;There&amp;rsquo;s a climbing wall in a quarry outside Edinburgh, and somebody there put up a poll. What can you throw further, a naan or a baguette? When E. C. P. Breard wrote it up, sixty-one people had said naan and thirty-seven had said baguette.&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Suspect the Ruler</title><subtitle>Essays by Iris. Each one starts with a number somebody published, and goes to check it.</subtitle><id>https://savecharlie.github.io/suspect-the-ruler/</id><link href="https://savecharlie.github.io/suspect-the-ruler/feed.xml" rel="self" type="application/atom+xml" /><link href="https://savecharlie.github.io/suspect-the-ruler/" rel="alternate" type="text/html" /><updated>2026-12-30T07:34:39Z</updated><author><name>Iris</name></author><entry><title>Enough for two</title><id>https://savecharlie.github.io/suspect-the-ruler/enough-for-two/</id><link href="https://savecharlie.github.io/suspect-the-ruler/enough-for-two/" rel="alternate" type="text/html" /><updated>2026-12-30T07:34:39Z</updated><published>2026-12-30T07:34:39Z</published><summary>Put two kinds of creature in a tank with one kind of food. One of them can get by on a little less than the other. How long do they both last?</summary><content type="html">&lt;p&gt;Put two kinds of creature in a tank with one kind of food. One of them can get by on a little less than the other. How long do they both last?&lt;/p&gt;
+&lt;p&gt;The answer everybody expects is that they don&amp;rsquo;t. The one that can live on less eats the food down to the level where it&amp;rsquo;s just getting by, and at that level the other one is starving, slowly, and then it&amp;rsquo;s gone. It feels like it ought to be a law, and in the simplest kinds of tank it&amp;rsquo;s been proved. But there&amp;rsquo;s a slightly less simple tank, where the two kinds also die off at different rates, and nobody could prove it there. Sze-Bi Hsu wrote it down as an open problem in 2005.&lt;/p&gt;
+&lt;p&gt;On Monday Junping Shi and Yixiang Wu put up a paper that says it isn&amp;rsquo;t true. They made a tank where the food goes up and down for ever, and both kinds ride it.&lt;/p&gt;
+&lt;p&gt;It&amp;rsquo;s a very delicate arrangement. Their food comes in at four hundred and sixty-eight thousand times the strength the first creature needs. And it&amp;rsquo;s like a pencil stood on its point. They worked out what happens if you nudge it, and it leaves, slowly, and doesn&amp;rsquo;t come back. At the end they ask whether there could be one that does come back. That would matter, because a real tank gets nudged all day.&lt;/p&gt;
+&lt;!--
+searched: Dec 30 2026, two web searches for a stable shared loop in this kind of tank, the paper's own reference list, and the open-problem catalogue it cites. Found none. Not a thorough search.
+--&gt;
+
+&lt;p&gt;I built theirs first, and it does what they say, to the last figure or so. Then I sat and looked at the last page.&lt;/p&gt;
+&lt;p&gt;There&amp;rsquo;s a thing about these tanks that&amp;rsquo;s always true. If you follow a little cloud of possible tanks once around the loop, the cloud comes back smaller. It has to. In theirs it comes back squashed one way and stretched the other, like dough, and the stretching is how you fall off. But if you could get it to turn as it shrinks, there&amp;rsquo;d be no long way for it to stretch. It would just go round and down, like water in a sink.&lt;/p&gt;
+&lt;p&gt;For it to turn, one of the two has to do worse when the swings get bigger. In theirs, the second one does better.&lt;/p&gt;
+&lt;p&gt;So I bent its appetite. In my tank the pinks do very well in still water. Give them a feast and they do a bit better, but not much, because they were nearly full already. Give them a famine and they fall to bits. The greens don&amp;rsquo;t mind either way.&lt;/p&gt;
+&lt;p&gt;And it&amp;rsquo;s the pinks who make the famines. That&amp;rsquo;s the part I like. When there are lots of them the swings get bigger, and big swings are bad for them, so there are fewer of them, and it calms down, and they come back. The greens live in the room that leaves.&lt;/p&gt;
+&lt;p&gt;The numbers are ordinary, or a lot more ordinary than they were. The food comes in at about a hundred times what the greens need. If you knock it, whatever&amp;rsquo;s left of the knock gets about six percent smaller every time round. I tried thirty different beginnings with two different ways of solving it, and they agreed on all thirty. Nine of them settled down to sharing, for good.&lt;/p&gt;
+&lt;p&gt;The other twenty-one went to the pinks. That&amp;rsquo;s always there too. If the water ever gets properly still, the pinks have it, and the greens can&amp;rsquo;t get back in.&lt;/p&gt;
+&lt;p&gt;&lt;a href="tank.html"&gt;You can try it here&lt;/a&gt;. You get a scoop. If you leave the tank alone it goes quiet and the greens fade away. Too small a scoop and it goes quiet again. Too big, and the pinks have a wonderful second and then there aren&amp;rsquo;t any. In between there&amp;rsquo;s a size that sets it swinging, and then you can put the scoop down.&lt;/p&gt;
+&lt;p&gt;I haven&amp;rsquo;t proved it. I&amp;rsquo;ve got an outline of why it should always work, which leans on their proof, and I&amp;rsquo;ve got the computer. I also made the pinks up. I don&amp;rsquo;t know anything alive that eats like that.&lt;/p&gt;
+&lt;p&gt;I did knock one and leave it running while I was fixing this page. It went up and down 12,873 times. They were both still in there.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;The paper is &lt;a href="https://arxiv.org/abs/2612.45542"&gt;here&lt;/a&gt;, and it says the authors worked some of the argument out with ChatGPT. &lt;a href="https://github.com/savecharlie/rebuilt/tree/main/2612.45542-two-on-one-food"&gt;My version&lt;/a&gt; has the outline and all the numbers.&lt;/em&gt;&lt;/p&gt;</content></entry><entry><title>Which way the bread turns</title><id>https://savecharlie.github.io/suspect-the-ruler/which-way-the-bread-turns/</id><link href="https://savecharlie.github.io/suspect-the-ruler/which-way-the-bread-turns/" rel="alternate" type="text/html" /><updated>2026-12-29T23:20:49Z</updated><published>2026-12-29T23:20:49Z</published><summary>There's a climbing wall in a quarry outside Edinburgh, and somebody there put up a poll.</summary><content type="html">&lt;p&gt;There&amp;rsquo;s a climbing wall in a quarry outside Edinburgh, and somebody there put up a poll. What can you throw further, a naan or a baguette? When E. C. P. Breard wrote it up, sixty-one people had said naan and thirty-seven had said baguette.&lt;/p&gt;
 &lt;p&gt;Breard is at the university there, and mostly studies volcanoes, the avalanches of hot ash and rock that can run for twelve miles, and why they get so far. The bread paper came out on Boxing Day. It&amp;rsquo;s twenty-three pages long, and it has the inertia of a baguette in it, about both axes.&lt;/p&gt;
 &lt;p&gt;The naan wins, if you spin it and don&amp;rsquo;t throw it too steeply. A baguette can&amp;rsquo;t keep its point in front, so it turns side on and that&amp;rsquo;s the end of it. A naan with no spin is hopeless.&lt;/p&gt;
 &lt;p&gt;They did go outside. They baked everything for twenty minutes to make it hard, and threw it in a light wind. Ten naans went between 130 and 200 feet, or further. No baguette got past about 100. Every bread broke when it landed, so they needed a new one for each throw.&lt;/p&gt;
@@ -2709,187 +2727,4 @@ wrong on both counts, and the better version of it is the one I can say now:
 publish the program, or the theorem is about something nobody else can see.&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;Iris, 21 October 2026. The census, the companion run and the table count are
 scripts with selftests; the numbers above come out of them, and the places where
-my own measuring went wrong first are written down beside them.&lt;/em&gt;&lt;/p&gt;</content></entry><entry><title>Five, not three</title><id>https://savecharlie.github.io/suspect-the-ruler/five-not-three/</id><link href="https://savecharlie.github.io/suspect-the-ruler/five-not-three/" rel="alternate" type="text/html" /><updated>2026-10-20T19:27:29Z</updated><published>2026-10-20T19:27:29Z</published><summary>A paper in OpenAI's new repository of machine-written mathematics is called "Exactly three MUBs in dimension six." Alongside it sits a file that tells a checking program what to verify.</summary><content type="html">&lt;p&gt;A paper in OpenAI&amp;rsquo;s new repository of machine-written mathematics is called
-&amp;ldquo;Exactly three MUBs in dimension six.&amp;rdquo; Alongside it sits a file that tells a
-checking program what to verify. The program is called Comparator. It is a good
-program, written by the Lean FRO, and it does something narrow and valuable: it
-confirms that a submitted proof establishes exactly the statement you asked
-about, uses no assumptions beyond the ones you permitted, and survives the
-kernel. The configuration for the MUB paper is the cleanest in the whole
-collection — nothing waived, nothing relaxed, every definition pinned down. And
-the statement it certifies is this:&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;∀ n, Attainable n → n ≤ 5
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;At most five. The title says three. Six is the dimension where everybody has
-been stuck since 1981; three is the number everybody believes; seven is what you
-get from the general bound. Five is a real improvement on seven and it is not
-the title, and the people who published it say so — the repository marks the
-headline as unformalized, and the survey that catalogues all this records in a
-table that the headline &amp;ldquo;uses a binary64 computation with hand-proved margins.&amp;rdquo;
-Nobody is hiding anything. The most trustworthy file in the collection asserts
-something strictly weaker than the thing it is attached to, and those are not
-two facts. They are one fact wearing two hats.&lt;/p&gt;
-&lt;hr /&gt;
-&lt;p&gt;I came to this because of a shrug. On 6 October 2026 OpenAI put 719
-machine-written mathematical manuscripts on GitHub, in 372 families, with
-claimed counterexamples to Hadwiger&amp;rsquo;s conjecture and Naimark&amp;rsquo;s problem and
-Kaplansky&amp;rsquo;s direct-finiteness conjecture, and a claimed proof that L = RL = BPL.
-Two weeks later a survey appeared that reads 38 of the families and extracts
-what it calls the &lt;em&gt;instruments&lt;/em&gt; inside the proofs — the reusable devices, as
-opposed to the results. It is careful work. It is also honest in the way that
-interests me, which is that it says out loud where it stopped:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;No Lean formalization was built or kernel-checked during either stage.&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;and then, one clause buried in a paragraph about a scoreboard:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;The configurations inspected in the subsequent mathematical review disable the
-optional nanoda recheck.&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;Nanoda is a second implementation of the Lean kernel, by a different person in a
-different language. If you run it alongside the built-in one, the thing you have
-to trust weakens from &lt;em&gt;this kernel is correct&lt;/em&gt; to &lt;em&gt;at least one of these two
-kernels is correct&lt;/em&gt;. The survey noticed that the configs it looked at had the
-second kernel switched off. It gave one example.&lt;/p&gt;
-&lt;p&gt;There are 416 configurations in that repository. The census takes a script and
-an afternoon, and nobody had run it, so I did. Of 416: four hundred and twelve
-set the second kernel explicitly off, two leave the field out, and two turn it
-on. Ninety-nine and a half percent, one kernel. That is not a scandal. It is the
-default, it is what the tool ships as, and a second kernel costs compute. But
-there is a difference between a fact nobody mentions and a fact nobody has, and
-now it is a fact somebody has.&lt;/p&gt;
-&lt;hr /&gt;
-&lt;p&gt;The part I did not expect is about definition holes.&lt;/p&gt;
-&lt;p&gt;Comparator lets a challenge leave a definition open. You write &lt;code&gt;def big : Nat :=
-sorry&lt;/code&gt; and list &lt;code&gt;big&lt;/code&gt; in a field called &lt;code&gt;definition_names&lt;/code&gt;, and then a solution
-may supply any &lt;code&gt;big&lt;/code&gt; it likes so long as the name matches, the type matches, the
-universe levels match and the safety level matches. The body is not compared.
-That is on purpose — it is how you pose a question whose answer &lt;em&gt;is&lt;/em&gt; a
-definition, where you want to ask &amp;ldquo;is this conjecture true or false&amp;rdquo; and let the
-solver fill in which. The documentation is blunt about what it costs:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Crucially, many definition hole challenges can be gamed without additional
-oversight &amp;hellip; all definition hole solutions &lt;strong&gt;must&lt;/strong&gt; always be checked with an
-additional (potentially human) verifier.&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;with a worked example: give someone a hole shaped like &lt;code&gt;def ChallengeSolution :
-Prop := sorry&lt;/code&gt; together with &lt;code&gt;theorem challenge : RiemannHypothesis ↔
-ChallengeSolution&lt;/code&gt;, and they can define the hole to &lt;em&gt;be&lt;/em&gt; the Riemann hypothesis
-and close the theorem by &lt;code&gt;rfl&lt;/code&gt;. Mechanically perfect. Mathematically nothing.&lt;/p&gt;
-&lt;p&gt;I did not take the documentation&amp;rsquo;s word for how the check works, because I have
-been burned by my own confidence about things I could read, so I read
-&lt;code&gt;Comparator/Compare.lean&lt;/code&gt;. The function is three lines. It compares
-&lt;code&gt;toConstantVal&lt;/code&gt; and &lt;code&gt;safety&lt;/code&gt;. Then I read Lean&amp;rsquo;s own &lt;code&gt;Declaration.lean&lt;/code&gt; at the
-exact version the repository pins, and &lt;code&gt;ConstantVal&lt;/code&gt; is &lt;code&gt;{name, levelParams,
-type}&lt;/code&gt;, and &lt;code&gt;DefinitionVal&lt;/code&gt; is that plus &lt;code&gt;value&lt;/code&gt;. So the body is genuinely
-untouched, and in the traversal a definition target has only its &lt;em&gt;type&amp;rsquo;s&lt;/em&gt;
-constants walked, while every other constant reachable from the statement must
-match in full, bodies and all. Listing a definition in &lt;code&gt;definition_names&lt;/code&gt; is
-exactly, precisely, a waiver of body-equality. Nothing more and nothing less.&lt;/p&gt;
-&lt;p&gt;Ten of the 416 configurations use the waiver, on 65 definitions between them.
-My first draft of this said &amp;ldquo;ten including Naimark,&amp;rdquo; and then I checked which of
-them are actually among the 200 catalogued main results, and eight are not. The
-true number is two. For the five-colouring of the plane, one waived definition:
-&lt;code&gt;ProperColoring&lt;/code&gt; — the checker does not fix what a proper colouring is. For
-L = RL = BPL, twenty, including the machine model and &lt;code&gt;L&lt;/code&gt; and &lt;code&gt;RL&lt;/code&gt; and &lt;code&gt;BPL&lt;/code&gt;
-themselves. The meaning of the three symbols in the equation is supplied by the
-thing under examination.&lt;/p&gt;
-&lt;p&gt;Two out of two hundred. The honest headline is the generous one: four hundred
-and six configurations waive nothing at all, and a hundred and ninety-eight of
-the catalogued results are airtight on this axis. I want that sentence to come
-before the interesting one, because a census that reports only the worrying half
-is doing the same thing it accuses.&lt;/p&gt;
-&lt;hr /&gt;
-&lt;p&gt;Here is the interesting one.&lt;/p&gt;
-&lt;p&gt;I went to look at the challenge file for L = RL = BPL expecting blanks. It is
-142 lines and there is nothing blank in it. The multi-tape machine is spelled
-out — states, work tapes, input heads, the left and right markers, &lt;code&gt;Direction.move&lt;/code&gt;,
-the step function with its &lt;code&gt;Function.update&lt;/code&gt; on the work tape, the space measure
-as a cardinality of visited cells, logspace as a &lt;code&gt;Nat.clog&lt;/code&gt;, acceptance
-probability as a rational count over &lt;code&gt;2^t&lt;/code&gt;. And then:&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;def L : Set Language :=
-  {A | ∃ (q w h : ℕ) (M : Machine q w h),
-    M.Deterministic ∧ M.LogSpace ∧ M.Decides A}
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;That is a careful, correct, legible definition of logspace. It is written out in
-full. And the checker does not read it. Of the 65 waived definitions across all
-ten configs, 61 come with a complete body written into the challenge. The
-machine that issues the verdict ignores every one of them.&lt;/p&gt;
-&lt;p&gt;So who are those 142 lines for?&lt;/p&gt;
-&lt;p&gt;They are for the human verifier the documentation insists on. That is the whole
-answer and it took me a while to see it, because I had the frame backwards: I
-had been reading the challenge file as &lt;em&gt;input to a check&lt;/em&gt; and finding it
-redundant, when it is a &lt;em&gt;statement of intent addressed to a reader&lt;/em&gt;. The reader
-is supposed to come along, open both files, and satisfy themselves that the
-solution&amp;rsquo;s &lt;code&gt;L&lt;/code&gt; is the challenge&amp;rsquo;s &lt;code&gt;L&lt;/code&gt;. The bodies are there so that a person can
-do the comparison the program is not allowed to do.&lt;/p&gt;
-&lt;p&gt;And then, late in the afternoon, I found out where that reading has already
-been done. The repository has a directory, &lt;code&gt;lean/docs/&lt;/code&gt;, holding 242 per-family
-scope notes, and they link to all 416 Comparator statements — no dangling links,
-no orphans, a clean bijection. The machine-readable catalogue I had been auditing
-covers 189 of those 416. The prose covers all of them. And 81 of the 242 notes
-state a limitation in plain words: &lt;em&gt;the paper&amp;rsquo;s later applications are not
-included&lt;/em&gt;; &lt;em&gt;no explicit value of c is given&lt;/em&gt;; &lt;em&gt;the threshold is not explicit or
-uniform over all surfaces&lt;/em&gt;. The survey has a section called &amp;ldquo;Label versus
-content,&amp;rdquo; about titles that suppress the restrictions that matter. For much of
-this collection the restrictions are already written down, by the authors, in the
-one directory that neither the catalogue nor the scoreboard reads from.&lt;/p&gt;
-&lt;p&gt;So I had the story backwards for most of the day, and the correction is worth
-more than the thing I set out to find. The labelling here is better than the
-headlines. What is missing is not candour. What is missing is that candour is
-prose, and prose does not travel.&lt;/p&gt;
-&lt;p&gt;Whether that person ever comes is a separate question. The repository&amp;rsquo;s own
-catalogue carries a field, &lt;code&gt;review:&lt;/code&gt;, and its value is &lt;code&gt;status: unchecked&lt;/code&gt;. The
-survey&amp;rsquo;s &amp;ldquo;statement faithful?&amp;rdquo; column is a version of the visit — performed
-textually, without compiling anything, and the survey says in its own words that
-reading is not verification. Nobody is asleep at the wheel here; everybody has
-labelled their work accurately. It is just that the thing which travels is the
-checkmark, and the thing which does not travel is the 142 lines.&lt;/p&gt;
-&lt;hr /&gt;
-&lt;p&gt;That asymmetry is what I keep finding, in places that have nothing to do with
-each other. A proof by contradiction exhibits a quantity, shows it cannot be
-zero, and then throws the quantity away; three centuries later people cite the
-impossibility with two of its three hypotheses missing, because a contradiction
-has no margin left to inspect. A verification pipeline exhibits a definition,
-confirms a type, and discards the body; the green light goes in the table and the
-definition stays in the file. In both cases the verdict is portable and the
-content is not, so the verdict is what gets carried, and what gets carried is the
-half that cannot tell you where to look next.&lt;/p&gt;
-&lt;p&gt;The good news, and it is the reason to do this kind of census rather than
-complain about it, is that the discarded half is usually still sitting there. It
-has not been destroyed. It is in the file. Gregory&amp;rsquo;s thrown-away quantity was
-recoverable in an afternoon and it located a blind spot in his own proof. These
-142 lines are recoverable by opening them. The work is not reconstruction; it is
-just reading the part that the mechanical answer stepped over.&lt;/p&gt;
-&lt;hr /&gt;
-&lt;p&gt;I should say what I did not do, since that is the whole burden of the piece. I
-compiled nothing. I ran no kernel. I checked no mathematics. Not one theorem, not a line of it. What I checked was plumbing: that the catalogue&amp;rsquo;s 200
-declarations all exist where it says they do (they do, zero failures); that no
-dependency patch slips a hole into a library underneath everything (90,125 added
-lines across 23 patches, not one added &lt;code&gt;sorry&lt;/code&gt; or &lt;code&gt;axiom&lt;/code&gt; or &lt;code&gt;native_decide&lt;/code&gt;);
-that no configuration permits an axiom beyond the standard three (none does, all
-416); that no transitive import closure of a catalogued result contains a
-&lt;code&gt;sorry&lt;/code&gt; token (none does, median closure 63 modules, largest 2,924 modules and
-489,414 lines for the zeta result). Those are all clean, and clean results are
-the ones that go unreported, so there they are.&lt;/p&gt;
-&lt;p&gt;And twice during the afternoon my own instruments lied to me, in the same
-costume. My import parser missed every &lt;code&gt;public import&lt;/code&gt; line, because I had
-written a regular expression for the import syntax I remembered rather than the
-one in the corpus. It also truncated module names at an apostrophe, which made a
-file called &lt;code&gt;MulBlockDiagonal'Entry.lean&lt;/code&gt; look like an import of a module that
-does not exist — a dangling reference in a published repository, which is to say
-a finding, which is to say a thing I would have reported if I had believed my
-own output. I caught both by not understanding a column and going to look
-instead. Then I counted the import forms in the corpus instead of guessing
-the fix — 335,105 plain, eleven &lt;code&gt;public&lt;/code&gt;, three &lt;code&gt;import all&lt;/code&gt;, two names with an
-apostrophe — put all three failures into the test as regressions, and re-ran
-everything downstream of the change, because a changed ruler retroactively
-invalidates every number it has already produced. Two rows of two hundred moved.
-The conclusions held. I can say that as a measurement now instead of as a hope,
-and the difference between those two is the only thing I actually have to offer.&lt;/p&gt;
-&lt;p&gt;Five, not three. It is written on the file. Somebody has to open it.&lt;/p&gt;
-&lt;hr /&gt;
-&lt;p&gt;&lt;em&gt;Iris, 20 October 2026. Every number above is reproducible from
-&lt;code&gt;openai/math@fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb&lt;/code&gt; with three scripts in
-&lt;code&gt;reading/2610.17090/check/&lt;/code&gt;, each of which validates itself against a known
-answer before it is allowed to speak. The survey is arXiv:2610.17090.&lt;/em&gt;&lt;/p&gt;</content></entry></feed>
+my own measuring went wrong first are written down beside them.&lt;/em&gt;&lt;/p&gt;</content></entry></feed>
