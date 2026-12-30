@@ -35,24 +35,27 @@ der=([S,a,b])=>{const F=f1(S),G=f2(S);return[D*(SIN-S)-F*Math.exp(a)/D1-G*Math.e
 step=(y,h)=>{const p=(k,q)=>y.map((v,i)=>v+q*k[i]),a=der(y),b=der(p(a,h/2)),c=der(p(b,h/2)),d=der(p(c,h));return y.map((v,i)=>v+h/6*(a[i]+2*b[i]+2*c[i]+d[i]))};
 /*end*/
 const $=i=>document.getElementById(i),H=.005,SPEED=3,L=Math.log,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let y,t,hist,gone,pours,swings,last,acc,above,calm,drops;
-function fresh(){y=[.99,L(.93),L(.07)];t=0;hist=[];gone=null;pours=0;swings=0;acc=0;above=false;drops=[];calm=0;tell()}
-function tick(){const o=y[0];y=step(y,H);t+=H;if(o<1&&y[0]>=1){swings++}
+let y,t,hist,gone,pours,on=0,peak=0,la=null,last,acc,above,calm,drops;
+function fresh(){y=[.99,L(.93),L(.07)];t=0;hist=[];gone=null;pours=0;on=0;peak=0;la=null;acc=0;above=false;drops=[];calm=0;tell()}
+function tick(){const o=y[0];y=step(y,H);t+=H;if(o>=1&&y[0]<1){on=Math.abs(y[1]-.1461)<.12&&Math.abs(y[2]+2.3293)<.7?on+1:0;if(on==3&&!la)la={y:y.slice(),n:0};peak=y[2]}
   const k=Math.floor(t/.06);if(k!==hist.k){hist.k=k;hist.push([y[0],y[1],y[2]]);if(hist.length>700)hist.shift()}
   if(!gone){if(y[1]<-6)gone='g';else if(y[2]<-11)gone='p'}if(gone=='g')y[1]=-30;if(gone=='p')y[2]=-30}
+/* before it says they've got it, run the same equations 600 units ahead and see */
+function ahead(){if(!la||la.r)return;for(let i=0;i<2000;i++){const o=la.y[0];la.y=step(la.y,.02);if(o>=1&&la.y[0]<1)la.q=[la.y[1]-.1461,la.y[2]+2.3293];if(la.y[1]<-9||la.y[2]<-14){la=null;on=0;return}if(++la.n>=30000){if(la.q&&Math.abs(la.q[0])<.03&&Math.abs(la.q[1])<.15)la.r=1;else{la=null;on=0}return}}}
 const span=()=>{const h=hist.slice(-130).map(r=>r[0]);return h.length?Math.max(...h)-Math.min(...h):0};
 let shown='';
 function tell(){let m;const w=span();
   if(gone=='g')m=pours?'The greens are gone. It needed a bigger scoop, or a sooner one.':'The greens are gone, and you didn’t do a thing.';
   else if(gone=='p')m='The pinks are gone. That was too much. They were happy for about a second, and then came the dip.';
   else if(t<6)m='They’re both in there. Watch the food.';
-  else if(w>.33&&pours&&t-calm>60)m='They’ve got it. Up and down for ever, and there’s room for both. You can let go now.';
+  else if(la&&la.r&&pours)m='They’ve got it. Up and down for ever, and there’s room for both. You can let go now.';
+  else if(pours&&w>.27&&peak<-3.6)m='The swings are too big for the pinks. There are fewer of them every time.';
   else if(w>.27&&pours)m='Ooh. It’s swinging. When it swings the pinks have a bad time at the bottom, and the greens get a chance.';
   else if(y[1]<-2.3)m='There aren’t many greens left.';
   else if(pours)m='It’s settling down again. It wants another scoop.';
   else m='It’s going still, and still water suits the pinks.';
   if(m!==shown){$('say').textContent=shown=m}}
-function pour(a){if(gone)return;y[0]+=a;pours++;calm=t;for(let i=0;i<a*90;i++)drops.push({x:.5+(Math.random()-.5)*(.2+a),y:-.05-Math.random()*.35,v:.5+Math.random()*.4,r:Math.random()})}
+function pour(a){if(gone)return;y[0]+=a;pours++;on=0;la=null;calm=t;for(let i=0;i<a*90;i++)drops.push({x:.5+(Math.random()-.5)*(.2+a),y:-.05-Math.random()*.35,v:.5+Math.random()*.4,r:Math.random()})}
 let fill=0,held=false;const hb=$('hi'),grab=e=>{if(gone||held)return;held=true;fill=.04;if(e.pointerId!=null)try{hb.setPointerCapture(e.pointerId)}catch(_){}} ,drop=()=>{if(!held)return;held=false;if(!gone)pour(fill);fill=0};
 hb.addEventListener('pointerdown',e=>{e.preventDefault();grab(e)});hb.addEventListener('pointerup',drop);hb.addEventListener('pointercancel',()=>{held=false;fill=0});hb.addEventListener('contextmenu',e=>e.preventDefault());
 hb.addEventListener('keydown',e=>{if((e.key==' '||e.key=='Enter')&&!e.repeat){e.preventDefault();grab(e)}});hb.addEventListener('keyup',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();drop()}});hb.addEventListener('blur',()=>{held=false;fill=0});
@@ -81,6 +84,6 @@ function draw(now){a.clearRect(0,0,W,HH);const m=u*2,x0=m,x1=W-m,y0=m*1.6,y1=HH-
   b.lineJoin='round';b.lineWidth=u*.75;for(const[c,f]of[['#f3b61f',q=>H2*(.5-(q[0]-1)*1.6)],['#25735a',q=>lg(q[1])],['#e8407f',q=>lg(q[2])]]){b.strokeStyle=c;b.beginPath();hist.forEach((q,i)=>b.lineTo(X(i),f(q)));b.stroke()}}
 function size(){const d=Math.min(3,devicePixelRatio||1);for(const c of[A,B]){c.width=c.clientWidth*d;c.height=c.clientHeight*d}W=A.width;HH=A.height;W2=B.width;H2=B.height;u=W/62;draw(0)}
 function go(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;acc+=dt*SPEED;if(held)fill=Math.min(.65,fill+dt*.32);while(acc>H){tick();acc-=H}
-  drops.forEach(d=>{d.y+=d.v*dt*1.6;d.v+=dt*1.5});drops=drops.filter(d=>d.y<1);tell();draw(still?0:now/1000);requestAnimationFrame(go)}
+  drops.forEach(d=>{d.y+=d.v*dt*1.6;d.v+=dt*1.5});drops=drops.filter(d=>d.y<1);ahead();tell();draw(still?0:now/1000);requestAnimationFrame(go)}
 addEventListener('resize',size);fresh();size();requestAnimationFrame(go);
 </script></body></html>
